@@ -196,6 +196,167 @@ paths:
               schema:
                 $ref: "#/components/schemas/WapiV3WithdrawRespDto"
       deprecated: true
+  /sapi/v2/fiat/withdraw:
+    post:
+      tags:
+        - Fiat Endpoints
+      summary: Request a fiat withdrawal
+      operationId: fiatWithdrawalRequest
+      parameters:
+        - name: currency
+          in: query
+          description: The fiat currency to withdraw, for example CAD
+          required: false
+          schema:
+            type: string
+            description: The fiat currency to withdraw, for example CAD
+        - name: apiPaymentMethod
+          in: query
+          description: "The payment method: the network to send the withdrawal through, for example etransfer (Interac e-Transfer) or eft. Upper or lower case."
+          required: false
+          schema:
+            type: string
+            description: "The payment method: the network to send the withdrawal through, for example etransfer (Interac e-Transfer) or eft. Upper or lower case."
+        - name: amount
+          in: query
+          description: The amount to withdraw; the network fee is taken out of it
+          required: false
+          schema:
+            type: string
+            description: The amount to withdraw; the network fee is taken out of it
+        - name: accountInfo
+          in: query
+          description: 'The destination account, a JSON object as text: {"accountNumber": "..."}. accountNumber is the address of the withdrawal on the payment method (etransfer: an email address or a bank account, eft: a bank account). No other field is accepted.'
+          required: false
+          schema:
+            type: string
+            description: 'The destination account, a JSON object as text: {"accountNumber": "..."}. accountNumber is the address of the withdrawal on the payment method (etransfer: an email address or a bank account, eft: a bank account). No other field is accepted.'
+        - name: addressTag
+          in: query
+          description: "Optional: the secondary identifier of the address on the payment method (eft: the reference)"
+          required: false
+          schema:
+            type: string
+            description: "Optional: the secondary identifier of the address on the payment method (eft: the reference)"
+        - name: withdrawOrderId
+          in: query
+          description: "Optional: the ID of the withdrawal in your system (128 characters max)"
+          required: false
+          schema:
+            type: string
+            description: "Optional: the ID of the withdrawal in your system (128 characters max)"
+        - name: name
+          in: query
+          description: "Optional: the display label of this address in the Address Book of the UI (200 characters max)"
+          required: false
+          schema:
+            type: string
+            description: "Optional: the display label of this address in the Address Book of the UI (200 characters max)"
+        - name: code
+          in: query
+          description: Required when you have turned on 2FA API Withdrawal in your Account Profile Security
+          required: false
+          schema:
+            type: string
+            description: Required when you have turned on 2FA API Withdrawal in your Account Profile Security
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV2FiatWithdrawRespDto"
+  /sapi/v1/fiat/deposit:
+    post:
+      tags:
+        - Fiat Endpoints
+      summary: Request a fiat deposit
+      operationId: fiatDepositRequest
+      parameters:
+        - name: currency
+          in: query
+          description: The fiat currency to deposit, for example CAD
+          required: false
+          schema:
+            type: string
+            description: The fiat currency to deposit, for example CAD
+        - name: apiPaymentMethod
+          in: query
+          description: "The payment method: the network to collect the deposit through, for example etransfer (Interac e-Transfer). Upper or lower case."
+          required: false
+          schema:
+            type: string
+            description: "The payment method: the network to collect the deposit through, for example etransfer (Interac e-Transfer). Upper or lower case."
+        - name: amount
+          in: query
+          description: The amount to deposit
+          required: false
+          schema:
+            type: string
+            description: The amount to deposit
+        - name: clientDepositId
+          in: query
+          description: "Optional: the ID of the deposit in your system (128 characters max)"
+          required: false
+          schema:
+            type: string
+            description: "Optional: the ID of the deposit in your system (128 characters max)"
+        - name: address
+          in: query
+          description: "Optional: the address (aka account) to pull the deposit from. Left out on a payment method that collects from the account's own email address (etransfer), the email address on the account is used."
+          required: false
+          schema:
+            type: string
+            description: "Optional: the address (aka account) to pull the deposit from. Left out on a payment method that collects from the account's own email address (etransfer), the email address on the account is used."
+        - name: name
+          in: query
+          description: "Optional: the display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept."
+          required: false
+          schema:
+            type: string
+            description: "Optional: the display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept."
+        - name: code
+          in: query
+          description: 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account
+          required: false
+          schema:
+            type: string
+            description: 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1FiatDepositRespDto"
   /sapi/v1/capital/withdraw/apply:
     post:
       tags:
@@ -316,11 +477,11 @@ paths:
             description: The network to use for this deposit
         - name: address
           in: query
-          description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER); left out, the email address on the account is used. On an organization account an active member's own email address is accepted too: the request goes to that member, the deposit is credited to the organization account that asked"
+          description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER): left out, the email address on the account is used."
           required: false
           schema:
             type: string
-            description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER); left out, the email address on the account is used. On an organization account an active member's own email address is accepted too: the request goes to that member, the deposit is credited to the organization account that asked"
+            description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER): left out, the email address on the account is used."
         - name: addressTag
           in: query
           description: The address (aka account) tag or memo
@@ -337,11 +498,11 @@ paths:
             description: The amount to deposit
         - name: name
           in: query
-          description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept
+          description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept.
           required: false
           schema:
             type: string
-            description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept
+            description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept.
         - name: code
           in: query
           description: 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account
@@ -377,6 +538,11 @@ paths:
       summary: Request the records for an order
       operationId: getOrder
       parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
         - name: orderId
           in: query
           required: false
@@ -509,6 +675,11 @@ paths:
       summary: Cancel an order
       operationId: cancelOrder
       parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
         - name: orderId
           in: query
           required: false
@@ -853,6 +1024,104 @@ paths:
             application/json:
               schema:
                 type: string
+  /sapi/v1/fiat/orders:
+    get:
+      tags:
+        - Fiat Endpoints
+      summary: Retrieve fiat deposit / withdraw history
+      operationId: getFiatOrders
+      parameters:
+        - name: transactionType
+          in: query
+          description: "0: deposit, 1: withdraw"
+          required: false
+          schema:
+            type: string
+            description: "0: deposit, 1: withdraw"
+        - name: beginTime
+          in: query
+          description: "Default: 30 days before the current timestamp, when neither beginTime nor endTime is sent"
+          required: false
+          schema:
+            type: string
+            description: "Default: 30 days before the current timestamp, when neither beginTime nor endTime is sent"
+        - name: endTime
+          in: query
+          description: "Default: present timestamp"
+          required: false
+          schema:
+            type: string
+            description: "Default: present timestamp"
+        - name: page
+          in: query
+          description: "Default: 1"
+          required: false
+          schema:
+            type: string
+            description: "Default: 1"
+        - name: rows
+          in: query
+          description: "Default: 100, Max: 500"
+          required: false
+          schema:
+            type: string
+            description: "Default: 100, Max: 500"
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1FiatOrdersRespDto"
+  /sapi/v1/fiat/get-order-detail:
+    get:
+      tags:
+        - Fiat Endpoints
+      summary: Retrieve one fiat deposit or withdrawal
+      operationId: getFiatOrderDetail
+      parameters:
+        - name: orderNo
+          in: query
+          description: The orderId answered by /sapi/v1/fiat/deposit or /sapi/v2/fiat/withdraw
+          required: false
+          schema:
+            type: string
+            description: The orderId answered by /sapi/v1/fiat/deposit or /sapi/v2/fiat/withdraw
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1FiatOrderDetailRespDto"
   /sapi/v1/capital/withdraw/history:
     get:
       tags:
@@ -1336,6 +1605,21 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/PriceDto"
+  /bapi/v1/allAssetConfigs:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request all asset configurations
+      operationId: allAssetConfigs
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AssetConfig"
   /api/v3/trades:
     get:
       tags:
@@ -2200,6 +2484,34 @@ components:
           type: boolean
         id:
           type: string
+    Data:
+      type: object
+      properties:
+        orderId:
+          type: string
+          description: The exchange withdrawal id
+    SapiV2FiatWithdrawRespDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 000000 on success
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Data"
+      description: Fiat Withdraw Response
+    SapiV1FiatDepositRespDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 000000 on success
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Data"
+      description: Fiat Deposit Response
     SapiV1WithdrawRespDto:
       type: object
       properties:
@@ -2323,6 +2635,64 @@ components:
           type: string
         btcValuation:
           type: string
+    Order:
+      type: object
+      properties:
+        orderNo:
+          type: string
+          description: "The exchange id of the order: orderId of /sapi/v1/fiat/deposit, id of the withdrawal request"
+        fiatCurrency:
+          type: string
+        indicatedAmount:
+          type: string
+          description: The amount requested
+        amount:
+          type: string
+          description: The amount of the order
+        totalFee:
+          type: string
+        method:
+          type: string
+          description: The network of the order, for example ETRANSFER
+        status:
+          type: string
+          description: Processing, Successful, Failed or Expired
+        createTime:
+          type: integer
+          format: int64
+        updateTime:
+          type: integer
+          format: int64
+    SapiV1FiatOrdersRespDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 000000 on success
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        total:
+          type: integer
+          description: The count of all orders the request matches, across pages
+          format: int64
+        success:
+          type: boolean
+      description: Fiat Deposit / Withdraw History Response
+    SapiV1FiatOrderDetailRespDto:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 000000 on success
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Data"
+      description: Fiat Order Detail Response
     SapiV1WithdrawHistoryItem:
       type: object
       properties:
@@ -2579,6 +2949,118 @@ components:
           type: number
         circulating_supply:
           type: number
+    AssetConfig:
+      type: object
+      properties:
+        assetId:
+          type: integer
+          format: int32
+        ticker:
+          type: string
+        dweTicker:
+          type: string
+        fiatCurrency:
+          type: boolean
+        type:
+          type: string
+        globalTicker:
+          type: string
+        defaultNetwork:
+          type: string
+        name:
+          type: string
+        active:
+          type: boolean
+        hidden:
+          type: boolean
+        publicTrading:
+          type: boolean
+        optionsTrading:
+          type: boolean
+        quoteAsset:
+          type: boolean
+        makerFee:
+          type: number
+        takerFee:
+          type: number
+        display:
+          $ref: "#/components/schemas/AssetDisplayConfig"
+        networkConfigs:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssetNetworkConfig"
+        news:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssetNewsItem"
+    AssetDisplayConfig:
+      type: object
+      properties:
+        assetLogoImgUrl:
+          type: string
+        tileBackgroundImgUrl:
+          type: string
+        tileContentHtml:
+          type: string
+        descriptionHtml:
+          type: string
+        displayPriority:
+          type: integer
+          format: int32
+        title:
+          type: string
+        subTitle:
+          type: string
+        investmentRaised:
+          type: string
+        investmentTarget:
+          type: string
+        investmentStartTime:
+          type: integer
+          format: int64
+        investmentEndTime:
+          type: integer
+          format: int64
+        featured:
+          type: boolean
+    AssetNetworkConfig:
+      type: object
+      properties:
+        networkId:
+          type: integer
+          format: int32
+        contractAddress:
+          type: string
+        contractDecimals:
+          type: integer
+          format: int32
+        assetNetworkFee:
+          type: number
+        withdrawalFeePercentage:
+          type: number
+        withdrawalFeeFixed:
+          type: number
+        assetMinWithdrawal:
+          type: number
+        assetMinDeposit:
+          type: number
+        network:
+          type: string
+        active:
+          type: boolean
+        hidden:
+          type: boolean
+    AssetNewsItem:
+      type: object
+      properties:
+        title:
+          type: string
+        link:
+          type: string
+        pubDate:
+          type: string
+        description:
+          type: string
     ApiRestTradeDto:
       type: object
       properties:
@@ -2895,6 +3377,8 @@ components:
         updateTime:
           type: integer
           format: int64
+        accountNumber:
+          type: string
         balances:
           type: array
           items:

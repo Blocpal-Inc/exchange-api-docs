@@ -102,6 +102,7 @@
               "docs/rest-api/test-connectivity",
               "docs/rest-api/check-server-time",
               "docs/rest-api/exchange-information",
+              "docs/rest-api/all-asset-configurations",
               "docs/rest-api/countries",
               "docs/rest-api/regions"
             ]
@@ -194,6 +195,15 @@
             "pages": [
               "docs/wallet/withdraw",
               "docs/wallet/withdraw-history"
+            ]
+          },
+          {
+            "group": "Fiat",
+            "pages": [
+              "docs/wallet/fiat-deposit",
+              "docs/wallet/fiat-withdraw",
+              "docs/wallet/fiat-history",
+              "docs/wallet/fiat-order"
             ]
           },
           {
