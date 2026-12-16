@@ -1,31 +1,61 @@
 # All orders
 
-> Get all account orders; active, canceled, or filled. Security type: USER_DATA.
+> Get all account orders; active, canceled, or filled.
 
-```
-GET /api/v3/allOrders (HMAC SHA256)
-```
+`GET https://api.blocpal.com/api/v3/allOrders`
 
 **Weight:**
 5 with symbol
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-orderId | LONG | NO |
-startTime | LONG | NO |
-endTime | LONG | NO |
-limit | INT | NO | Default 500; max 1000.
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | no |  |
+| `orderId` | integer<int64> | no |  |
+| `limit` | integer<int32> | no | Default 500; max 500. Default 500. |
 
 **Notes:**
 * If `orderId` is set, it will get orders >= that `orderId`. Otherwise most recent orders are returned.
 * For some historical orders `cummulativeQuoteQty` will be < 0, meaning the data is not available at this time.
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `symbol` | string |  |
+| `orderId` | integer<int64> |  |
+| `orderListId` | integer<int64> |  |
+| `clientOrderId` | string |  |
+| `price` | string |  |
+| `origQty` | string |  |
+| `executedQty` | string |  |
+| `cummulativeQuoteQty` | string |  |
+| `status` | string |  |
+| `timeInForce` | string |  |
+| `type` | string |  |
+| `side` | string |  |
+| `stopPrice` | string |  |
+| `trailingStopPercent` | string |  |
+| `icebergQty` | string |  |
+| `time` | integer<int64> |  |
+| `updateTime` | integer<int64> |  |
+| `origQuoteOrderQty` | string |  |
+| `commission` | string |  |
+| `commissionAsset` | string |  |
+| `isWorking` | boolean |  |
+
 ```javascript
 [
   {

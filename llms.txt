@@ -24,84 +24,90 @@
 - [Test connectivity](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/test-connectivity.md): Test connectivity to the Rest API.
 - [Check server time](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/check-server-time.md): Test connectivity to the Rest API and get the current server time.
 - [Exchange information](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/exchange-information.md): Current exchange trading rules and symbol information.
+- [Countries](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/countries.md): Get the list of countries.
+- [Regions](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/regions.md): Get one country's regions.
 
 ## REST API: Market data
 
 - [Order book](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/order-book.md): Get the order book for a symbol.
 - [Recent trades](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/recent-trades.md): Get recent trades (up to last 500).
-- [Old trade lookup](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/old-trade-lookup.md): Get older trades. Security type: MARKET_DATA.
+- [Old trade lookup](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/old-trade-lookup.md): Get older trades.
 - [Aggregate trades](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/aggregate-trades.md): Get compressed, aggregate trades.
 - [Candlesticks](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/candlesticks.md): Kline/candlestick bars for a symbol.
 - [Current average price](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/current-average-price.md): Current average price for a symbol.
 - [24hr ticker statistics](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/24hr-ticker-statistics.md): 24 hour rolling window price change statistics.
 - [Price ticker](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/price-ticker.md): Latest price for a symbol or symbols.
+- [All prices](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-prices.md): Get the latest price of every symbol, or of one.
 - [Order book ticker](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/order-book-ticker.md): Best price/qty on the order book for a symbol or symbols.
+- [All book tickers](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-book-tickers.md): Get the best bid and ask of every symbol, or of one.
+- [Asset price](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/asset-price.md): Get one asset's current price in US dollars.
+- [All asset prices](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-asset-prices.md): Get the current US dollar price of every asset.
 
 ## REST API: Trading
 
-- [New order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/new-order.md): Send in a new order. Security type: TRADE.
-- [Test new order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/test-new-order.md): Test new order creation and signature/recvWindow long. Security type: TRADE.
-- [Cancel order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/cancel-order.md): Cancel an active order. Security type: TRADE.
-- [New OCO](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/new-oco.md): Not available yet. Send in a new OCO. Security type: TRADE.
-- [Cancel OCO](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/cancel-oco.md): Not available yet. Cancel an entire Order List. Security type: TRADE.
+- [New order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/new-order.md): Send in a new order.
+- [Test new order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/test-new-order.md): Test new order creation and signature/recvWindow long.
+- [Cancel order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/cancel-order.md): Cancel an active order.
+- [Cancel open orders](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/cancel-open-orders.md): Cancel your open orders in one call.
 
 ## REST API: Orders
 
-- [Query order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/query-order.md): Check an order's status. Security type: USER_DATA.
-- [Open orders](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/open-orders.md): Get all open orders on a symbol. Security type: USER_DATA.
-- [All orders](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-orders.md): Get all account orders; active, canceled, or filled. Security type: USER_DATA.
-- [Query OCO](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/query-oco.md): Not available yet. Retrieves a specific OCO based on provided optional parameters. Security type: USER_DATA.
-- [Open OCOs](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/open-ocos.md): Not available yet. Get the open OCOs. Security type: USER_DATA.
-- [All OCOs](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-ocos.md): Not available yet. Retrieves all OCO based on provided optional parameters. Security type: USER_DATA.
+- [Query order](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/query-order.md): Check an order's status.
+- [Open orders](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/open-orders.md): Get all open orders on a symbol.
+- [All orders](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-orders.md): Get all account orders; active, canceled, or filled.
 
 ## REST API: Account
 
-- [Account information](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/account-information.md): Get current account information. Security type: USER_DATA.
-- [Account trades](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/account-trades.md): Get trades for a specific account and symbol. Security type: USER_DATA.
+- [Account information](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/account-information.md): Get current account information.
+- [Account trades](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/account-trades.md): Get trades for a specific account and symbol.
 
 ## REST API: User data stream
 
-- [Start a user data stream](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/start-a-user-data-stream.md): Start a new user data stream. Security type: USER_STREAM.
-- [Keep a user data stream alive](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/keep-a-user-data-stream-alive.md): Keepalive a user data stream to prevent a time out. Security type: USER_STREAM.
-- [Close a user data stream](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/close-a-user-data-stream.md): Close out a user data stream. Security type: USER_STREAM.
+- [Start a user data stream](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/start-a-user-data-stream.md): Start a new user data stream.
+- [Keep a user data stream alive](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/keep-a-user-data-stream-alive.md): Keepalive a user data stream to prevent a time out.
+- [Close a user data stream](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/close-a-user-data-stream.md): Close out a user data stream.
 
 ## Wallet API: Overview
 
-- [Wallet API (WAPI)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api.md): Withdrawals, deposits, deposit addresses, account status and sub-accounts.
+- [Wallet API](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api.md): Deposits, withdrawals, coins and fees, and your account's status.
 
 ## Wallet API: System
 
-- [System status](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/system-status.md): Not available yet. Fetch system status.
+- [System status](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/system-status.md): Get the exchange's system status.
+
+## Wallet API: Coins and fees
+
+- [All coins](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/all-coins.md): Get the details of every asset available to you.
+- [Asset detail](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/asset-detail.md): Get general information about each asset, or one.
+- [Trade fee](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/trade-fee.md): Get your trade fees, for every symbol or one.
 
 ## Wallet API: Deposits
 
-- [Deposit address](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/deposit-address.md): Fetch deposit address. Security type: USER_DATA.
-- [Deposit history](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/deposit-history.md): Fetch deposit history. Security type: USER_DATA.
+- [Deposit address](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/deposit-address.md): Get your deposit address for a coin.
+- [Deposit history](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/deposit-history.md): Get your past deposits.
+- [Request a deposit](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/request-a-deposit.md): Ask for a deposit into your account.
 
 ## Wallet API: Withdrawals
 
-- [Withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/withdraw.md): Submit a withdraw request.
-- [Withdraw history](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/withdraw-history.md): Fetch withdraw history. Security type: USER_DATA.
+- [Withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/withdraw.md): Request a withdrawal from your account.
+- [Withdraw history](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/withdraw-history.md): Get your past withdrawals.
 
 ## Wallet API: Account
 
-- [Account status](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/account-status.md): Fetch account status detail. Security type: USER_DATA.
-- [API trading status](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/api-trading-status.md): Not available yet. Fetch account api trading status detail. Security type: USER_DATA.
-- [Trade fee](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/trade-fee.md): Not available yet. Fetch trade fee. Security type: USER_DATA.
+- [Account status](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/account-status.md): Get your account's status.
+- [API trading status](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/api-trading-status.md): Get your account's API trading status.
+- [Account snapshot](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/account-snapshot.md): Get your account's balances. Snapshots of past days aren't available yet.
+- [User assets](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/user-assets.md): Get your balance of each asset, in detail.
+- [Enable fast withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/enable-fast-withdraw.md): Turn on internal transactions for your account.
+- [Disable fast withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/disable-fast-withdraw.md): Turn off internal transactions for your account.
 
-## Wallet API: Assets
+## Wallet API: Older /wapi/ calls
 
-- [Asset detail](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/asset-detail.md): Not available yet. Fetch asset detail. Security type: USER_DATA.
-- [Dust log](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/dust-log.md): Fetch small amounts of assets exchanged BNB records. Security type: USER_DATA.
-- [Dust transfer](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/dust-transfer.md): Not available yet. Convert dust assets to BNB. Security type: USER_DATA.
-- [Asset dividend record](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/asset-dividend-record.md): Not available yet. Query asset dividend record. Security type: USER_DATA.
-
-## Wallet API: Sub-accounts
-
-- [Sub-account list](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/sub-account-list.md): Not available yet. Fetch sub account list. For the master account.
-- [Sub-account assets](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/sub-account-assets.md): Not available yet. Fetch sub-account assets. For the master account.
-- [Sub-account transfer](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/sub-account-transfer.md): Not available yet. Execute sub-account transfer. For the master account.
-- [Sub-account transfer history](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/sub-account-transfer-history.md): Not available yet. Fetch transfer history list. For the master account.
+- [System status (wapi)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/system-status.md): Fetch system status.
+- [Deposit address (wapi)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/deposit-address.md): Fetch deposit address.
+- [Deposit history (wapi)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/deposit-history.md): Fetch deposit history.
+- [Withdraw (wapi)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/withdraw.md): Submit a withdraw request.
+- [Withdraw history (wapi)](https://blocpal-inc.github.io/exchange-api-docs/docs/wapi-api/withdraw-history.md): Fetch withdraw history.
 
 ## Streams: Overview
 

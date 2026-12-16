@@ -1,29 +1,60 @@
 # Query order
 
-> Check an order's status. Security type: USER_DATA.
+> Check an order's status.
 
-```
-GET /api/v3/order (HMAC SHA256)
-```
+`GET https://api.blocpal.com/api/v3/order`
 
 **Weight:**
 1
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-orderId | LONG | NO |
-origClientOrderId | STRING | NO |
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | integer<int64> | no |  |
+| `origClientOrderId` | string | no |  |
 
 Notes:
 * Either `orderId` or `origClientOrderId` must be sent.
 * For some historical orders `cummulativeQuoteQty` will be < 0, meaning the data is not available at this time.
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `symbol` | string |  |
+| `orderId` | integer<int64> |  |
+| `orderListId` | integer<int64> |  |
+| `clientOrderId` | string |  |
+| `price` | string |  |
+| `origQty` | string |  |
+| `executedQty` | string |  |
+| `cummulativeQuoteQty` | string |  |
+| `status` | string |  |
+| `timeInForce` | string |  |
+| `type` | string |  |
+| `side` | string |  |
+| `stopPrice` | string |  |
+| `trailingStopPercent` | string |  |
+| `icebergQty` | string |  |
+| `time` | integer<int64> |  |
+| `updateTime` | integer<int64> |  |
+| `origQuoteOrderQty` | string |  |
+| `commission` | string |  |
+| `commissionAsset` | string |  |
+| `isWorking` | boolean |  |
+
 ```javascript
 {
   "symbol": "LTCBTC",

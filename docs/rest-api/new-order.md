@@ -1,30 +1,38 @@
 # New order
 
-> Send in a new order. Security type: TRADE.
+> Send in a new order.
 
-```
-POST /api/v3/order  (HMAC SHA256)
-```
+`POST https://api.blocpal.com/api/v3/order`
 
 **Weight:**
 1
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-side | ENUM | YES |
-type | ENUM | YES |
-timeInForce | ENUM | NO |
-quantity | DECIMAL | YES |
-price | DECIMAL | NO |
-newClientOrderId | STRING | NO | A unique id for the order. Automatically generated if not sent.
-stopPrice | DECIMAL | NO | Used with `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, and `TAKE_PROFIT_LIMIT` orders.
-icebergQty | DECIMAL | NO | Used with `LIMIT`, `STOP_LOSS_LIMIT`, and `TAKE_PROFIT_LIMIT` to create an iceberg order.
-newOrderRespType | ENUM | NO | Set the response JSON. `ACK`, `RESULT`, or `FULL`; `MARKET` and `LIMIT` order types default to `FULL`, all other orders default to `ACK`.
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
+Security type `TRADE`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | yes |  |
+| `side` | enum<string> | yes | One of: `BUY`, `SELL`. |
+| `type` | enum<string> | yes | One of: `LIMIT`, `MARKET`, `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, `TAKE_PROFIT_LIMIT`, `TRAILING_STOP`, `TRAILING_STOP_LIMIT`, `LIMIT_MAKER`. |
+| `timeInForce` | enum<string> | no | One of: `GTC`, `IOC`, `FOK`. |
+| `quantity` | number | no |  |
+| `quoteOrderQty` | number | no |  |
+| `price` | number | no |  |
+| `newClientOrderId` | string | no | A unique id among open orders. Automatically generated if not sent. |
+| `stopPrice` | number | no | Used with STOP_LOSS, STOP_LOSS_LIMIT, TAKE_PROFIT, and TAKE_PROFIT_LIMIT orders. |
+| `icebergQty` | number | no | Used with LIMIT, STOP_LOSS_LIMIT, and TAKE_PROFIT_LIMIT to create an iceberg order. |
+| `newOrderRespType` | enum<string> | no | Set the response JSON. ACK, RESULT, or FULL; MARKET and LIMIT order types default to FULL, all other orders default to ACK. One of: `ACK`, `RESULT`, `FULL`. Default RESULT. |
 
 Additional mandatory parameters based on `type`:
 
@@ -50,7 +58,10 @@ Trigger order price rules against market price for both MARKET and LIMIT version
 * Price above market price: `STOP_LOSS` `BUY`, `TAKE_PROFIT` `SELL`
 * Price below market price: `STOP_LOSS` `SELL`, `TAKE_PROFIT` `BUY`
 
-## Response ACK
+## Response
+
+### ACK
+
 ```javascript
 {
   "symbol": "BTCUSDT",
@@ -61,7 +72,8 @@ Trigger order price rules against market price for both MARKET and LIMIT version
 }
 ```
 
-## Response RESULT
+### RESULT
+
 ```javascript
 {
   "symbol": "BTCUSDT",
@@ -80,7 +92,8 @@ Trigger order price rules against market price for both MARKET and LIMIT version
 }
 ```
 
-## Response FULL
+### FULL
+
 ```javascript
 {
   "symbol": "BTCUSDT",

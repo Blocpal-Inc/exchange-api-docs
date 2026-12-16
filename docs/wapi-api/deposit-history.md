@@ -1,26 +1,47 @@
-# Deposit history
+# Deposit history (wapi)
 
-> Fetch deposit history. Security type: USER_DATA.
+> Fetch deposit history.
 
-```
-GET /wapi/v3/depositHistory.html (HMAC SHA256)
-```
+`GET https://api.blocpal.com/wapi/v3/depositHistory.html`
 
 **Weight:**
 1
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-asset | STRING | NO	
-status | INT | NO | 0(0:pending,6: credited but cannot withdraw, 1:success)
-startTime | LONG | NO	
-endTime | LONG | NO	
-recvWindow | LONG | NO	
-timestamp | LONG | YES	
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `asset` | string | no |  |
+| `status` | integer<int32> | no | 0(0:pending,6: credited but cannot withdraw, 1:success) |
+| `startTime` | integer<int64> | no |  |
+| `endTime` | integer<int64> | no |  |
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `depositList` | object[] |  |
+| `depositList.insertTime` | integer<int64> |  |
+| `depositList.amount` | number |  |
+| `depositList.asset` | string |  |
+| `depositList.address` | string |  |
+| `depositList.addressTag` | string |  |
+| `depositList.txId` | string |  |
+| `depositList.status` | integer<int32> |  |
+| `success` | boolean |  |
+| `msg` | string |  |
+
 ```javascript
 {
     "depositList": [

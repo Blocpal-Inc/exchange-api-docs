@@ -2,22 +2,27 @@
 
 > Best price/qty on the order book for a symbol or symbols.
 
-```
-GET /api/v3/ticker/bookTicker
-```
+`GET https://api.blocpal.com/api/v3/ticker/bookTicker`
+
+Also at `/api/v1/ticker/bookTicker`, its older address.
 
 **Weight:**
 1 for a single symbol; **2** when the symbol parameter is omitted
 
-## Parameters
+## Query parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | no |  |
 
 * If the symbol is not sent, bookTickers for all symbols will be returned in an array.
 
 ## Response
+
+OR
+
+### Example 1
+
 ```javascript
 {
   "symbol": "LTCBTC",
@@ -27,7 +32,9 @@ symbol | STRING | NO |
   "askQty": "9.00000000"
 }
 ```
-OR
+
+### Example 2
+
 ```javascript
 [
   {

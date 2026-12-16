@@ -2,23 +2,29 @@
 
 > 24 hour rolling window price change statistics.
 
-```
-GET /api/v3/ticker/24hr
-```
+`GET https://api.blocpal.com/api/v3/ticker/24hr`
+
+Also at `/api/v1/ticker/24hr`, its older address.
+
 24 hour rolling window price change statistics. **Careful** when accessing this with no symbol.
 
 **Weight:**
 1 for a single symbol; **40** when the symbol parameter is omitted
 
-## Parameters
+## Query parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | no |  |
 
 * If the symbol is not sent, tickers for all symbols will be returned in an array.
 
 ## Response
+
+OR
+
+### Example 1
+
 ```javascript
 {
   "symbol": "BNBBTC",
@@ -42,7 +48,9 @@ symbol | STRING | NO |
   "count": 76         // Trade count
 }
 ```
-OR
+
+### Example 2
+
 ```javascript
 [
   {

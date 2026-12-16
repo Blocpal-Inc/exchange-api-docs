@@ -1,26 +1,59 @@
 # Open orders
 
-> Get all open orders on a symbol. Security type: USER_DATA.
+> Get all open orders on a symbol.
 
-```
-GET /api/v3/openOrders  (HMAC SHA256)
-```
+`GET https://api.blocpal.com/api/v3/openOrders`
+
 Get all open orders on a symbol. **Careful** when accessing this with no symbol.
 
 **Weight:**
 1 for a single symbol; **40** when the symbol parameter is omitted
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | no |  |
 
 * If the symbol is not sent, orders for all symbols will be returned in an array.
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `symbol` | string |  |
+| `orderId` | integer<int64> |  |
+| `orderListId` | integer<int64> |  |
+| `clientOrderId` | string |  |
+| `price` | string |  |
+| `origQty` | string |  |
+| `executedQty` | string |  |
+| `cummulativeQuoteQty` | string |  |
+| `status` | string |  |
+| `timeInForce` | string |  |
+| `type` | string |  |
+| `side` | string |  |
+| `stopPrice` | string |  |
+| `trailingStopPercent` | string |  |
+| `icebergQty` | string |  |
+| `time` | integer<int64> |  |
+| `updateTime` | integer<int64> |  |
+| `origQuoteOrderQty` | string |  |
+| `commission` | string |  |
+| `commissionAsset` | string |  |
+| `isWorking` | boolean |  |
+
 ```javascript
 [
   {

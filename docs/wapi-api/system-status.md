@@ -1,12 +1,11 @@
-# System status
+# System status (wapi)
 
-> Not available yet. Fetch system status.
+> Fetch system status.
 
-```
-GET /wapi/v3/systemStatus.html
-```
+`GET https://api.blocpal.com/wapi/v3/systemStatus.html`
 
 ## Response
+
 ```javascript
 { 
     "status": 0,              // 0: normal，1：system maintenance

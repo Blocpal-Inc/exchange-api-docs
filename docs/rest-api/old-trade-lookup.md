@@ -1,23 +1,41 @@
 # Old trade lookup
 
-> Get older trades. Security type: MARKET_DATA.
+> Get older trades.
 
-```
-GET /api/v3/historicalTrades
-```
+`GET https://api.blocpal.com/api/v3/historicalTrades`
+
+Also at `/api/v1/historicalTrades`, its older address.
 
 **Weight:**
 5
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-limit | INT | NO | Default 500; max 1000.
-fromId | LONG | NO | TradeId to fetch from. Default gets most recent trades.
+Security type `MARKET_DATA`: send your API key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | yes |  |
+| `fromId` | integer<int64> | no | TradeId to fetch from. Default gets most recent trades. |
+| `limit` | integer<int32> | no | Default 500; max 1000. Default 500. |
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | integer<int64> |  |
+| `price` | string |  |
+| `qty` | string |  |
+| `time` | integer<int64> |  |
+| `buyerMaker` | boolean |  |
+| `bestMatch` | boolean |  |
+
 ```javascript
 [
   {

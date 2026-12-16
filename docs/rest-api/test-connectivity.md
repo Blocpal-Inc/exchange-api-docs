@@ -2,17 +2,15 @@
 
 > Test connectivity to the Rest API.
 
-```
-GET /api/v3/ping
-```
+`GET https://api.blocpal.com/api/v3/ping`
+
+Also at `/api/v1/ping`, its older address.
 
 **Weight:**
 1
 
-## Parameters
-NONE
-
 ## Response
+
 ```javascript
 {}
 ```

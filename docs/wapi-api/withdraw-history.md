@@ -1,26 +1,49 @@
-# Withdraw history
+# Withdraw history (wapi)
 
-> Fetch withdraw history. Security type: USER_DATA.
+> Fetch withdraw history.
 
-```
-GET /wapi/v3/withdrawHistory.html (HMAC SHA256)
-```
+`GET https://api.blocpal.com/wapi/v3/withdrawHistory.html`
 
 **Weight:**
 1
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-asset | STRING | NO	
-status | INT | NO | 0(0:Email Sent,1:Cancelled 2:Awaiting Approval 3:Rejected 4:Processing 5:Failure 6Completed)
-startTime | LONG | NO	
-endTime | LONG | NO	
-recvWindow | LONG | NO	
-timestamp | LONG | YES	
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
+
+## Query parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `asset` | string | no |  |
+| `status` | enum<string> | no | 0(0:Email Sent,1:Cancelled 2:Awaiting Approval 3:Rejected 4:Processing 5:Failure 6Completed) One of: `EMAIL_SENT`, `CANCELLED`, `AWAITING_APPROVAL`, `REJECTED`, `PROCESSING`, `FAILURE`, `COMPLETED`. |
+| `startTime` | integer<int64> | no |  |
+| `endTime` | integer<int64> | no |  |
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `withdrawList` | object[] |  |
+| `withdrawList.id` | string |  |
+| `withdrawList.amount` | string |  |
+| `withdrawList.address` | string |  |
+| `withdrawList.addressTag` | string |  |
+| `withdrawList.asset` | string |  |
+| `withdrawList.txId` | string |  |
+| `withdrawList.applyTime` | string |  |
+| `withdrawList.successTime` | string |  |
+| `withdrawList.status` | integer<int32> |  |
+| `success` | boolean |  |
+| `msg` | string |  |
+
 ```javascript
 {
     "withdrawList": [

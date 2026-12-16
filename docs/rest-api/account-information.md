@@ -1,22 +1,42 @@
 # Account information
 
-> Get current account information. Security type: USER_DATA.
+> Get current account information.
 
-```
-GET /api/v3/account (HMAC SHA256)
-```
+`GET https://api.blocpal.com/api/v3/account`
 
 **Weight:**
 5
 
-## Parameters
+## Authorization
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
+Security type `USER_DATA`: send your API key, and sign the request with your secret key ([how](/docs/authentication#endpoint-security-type)).
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `X-MBX-APIKEY` | string (header) | yes | Your API key. |
+| `timestamp` | integer | yes | When you sent the request, in milliseconds since 1 January 1970 (UTC). |
+| `recvWindow` | integer | no | How many milliseconds after `timestamp` the request may still be carried out. At most 60000. Default 5000. |
+| `signature` | string | yes | HMAC SHA256 of the query string and body, keyed with your secret key. Send it last. |
 
 ## Response
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `makerCommission` | number |  |
+| `takerCommission` | number |  |
+| `buyerCommission` | number |  |
+| `sellerCommission` | number |  |
+| `canTrade` | boolean |  |
+| `canWithdraw` | boolean |  |
+| `canDeposit` | boolean |  |
+| `updateTime` | integer<int64> |  |
+| `balances` | object[] |  |
+| `balances.asset` | string |  |
+| `balances.free` | string |  |
+| `balances.locked` | string |  |
+| `balances.orderLocked` | string |  |
+| `balances.withdrawLocked` | string |  |
+
 ```javascript
 {
   "makerCommission": 15,

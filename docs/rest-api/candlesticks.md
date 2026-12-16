@@ -2,28 +2,30 @@
 
 > Kline/candlestick bars for a symbol.
 
-```
-GET /api/v3/klines
-```
+`GET https://api.blocpal.com/api/v3/klines`
+
+Also at `/api/v1/klines`, its older address.
+
 Klines are uniquely identified by their open time.
 
 **Weight:**
 1
 
-## Parameters
+## Query parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-interval | ENUM | YES | 1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M
-startTime | LONG | NO |
-endTime | LONG | NO |
-limit | INT | NO | Default 500; max 1000.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `symbol` | string | yes |  |
+| `interval` | string | yes | 1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M |
+| `startTime` | integer<int64> | no |  |
+| `endTime` | integer<int64> | no |  |
+| `limit` | integer<int32> | no | Default 500; max 1000. Default 500. |
 
 * m -> minutes; h -> hours; d -> days; w -> weeks; M -> months
 * If startTime and endTime are not sent, the most recent klines are returned.
 
 ## Response
+
 ```javascript
 [
   [

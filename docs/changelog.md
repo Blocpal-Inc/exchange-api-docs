@@ -19,7 +19,7 @@
 
 ---
 ## 2019-10-21
-* Fork Binance API docs for the TxQuick API and edit as appropriate.
+* Fork Binance API docs for the BlocPalX API and edit as appropriate.
 
 ---
 ## 2019-09-09
