@@ -7,6 +7,8 @@ import { withBase } from '@/lib/base';
 import { themeBoot } from '@/lib/theme-boot';
 
 const cfg = docsConfig();
+// the link preview's picture (docs.json's social), described for screen readers
+const SHARE_ALT = 'The New order page of the BlocPalX API docs, beside the words Build on the BlocPalX API.';
 
 export const metadata: Metadata = {
   title: { default: cfg.name, template: `%s - ${cfg.name}` },
@@ -18,8 +20,12 @@ export const metadata: Metadata = {
     ],
     apple: withBase('/images/apple-touch-icon.png'),
   },
-  openGraph: { siteName: cfg.name, type: 'website', images: [{ url: `${cfg.url}${cfg.social}`, width: 2400, height: 898 }] },
-  twitter: { card: 'summary_large_image', images: [`${cfg.url}${cfg.social}`] },
+  openGraph: {
+    siteName: cfg.name,
+    type: 'website',
+    images: [{ url: `${cfg.url}${cfg.social}`, width: 1200, height: 630, alt: SHARE_ALT }],
+  },
+  twitter: { card: 'summary_large_image', images: [{ url: `${cfg.url}${cfg.social}`, alt: SHARE_ALT }] },
 };
 
 // the browser bar matches the page a first visit gets (docs.json's appearance.default)
