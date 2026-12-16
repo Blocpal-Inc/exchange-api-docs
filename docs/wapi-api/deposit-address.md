@@ -1,24 +1,12 @@
 ---
-title: Deposit address
-description: "Fetch deposit address. Security type: USER_DATA."
-method: GET
+title: Deposit address (wapi)
+description: Fetch deposit address.
+openapi: GET /wapi/v3/depositAddress.html
+security: USER_DATA
 ---
-
-```
-GET  /wapi/v3/depositAddress.html (HMAC SHA256)
-```
 
 **Weight:**
 1
-
-## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-asset | STRING | YES	
-status | Boolean |NO
-recvWindow | LONG | NO	
-timestamp | LONG | YES	
 
 ## Response
 ```javascript

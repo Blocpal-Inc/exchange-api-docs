@@ -1,32 +1,14 @@
 ---
 title: New order
-description: "Send in a new order. Security type: TRADE."
-method: POST
+description: Send in a new order.
+openapi: POST /api/v3/order
+security: TRADE
 ---
-
-```
-POST /api/v3/order  (HMAC SHA256)
-```
 
 **Weight:**
 1
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-side | ENUM | YES |
-type | ENUM | YES |
-timeInForce | ENUM | NO |
-quantity | DECIMAL | YES |
-price | DECIMAL | NO |
-newClientOrderId | STRING | NO | A unique id for the order. Automatically generated if not sent.
-stopPrice | DECIMAL | NO | Used with `STOP_LOSS`, `STOP_LOSS_LIMIT`, `TAKE_PROFIT`, and `TAKE_PROFIT_LIMIT` orders.
-icebergQty | DECIMAL | NO | Used with `LIMIT`, `STOP_LOSS_LIMIT`, and `TAKE_PROFIT_LIMIT` to create an iceberg order.
-newOrderRespType | ENUM | NO | Set the response JSON. `ACK`, `RESULT`, or `FULL`; `MARKET` and `LIMIT` order types default to `FULL`, all other orders default to `ACK`.
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 Additional mandatory parameters based on `type`:
 

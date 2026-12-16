@@ -1,0 +1,2932 @@
+# The BlocPalX exchange API, as its code describes it. Replace it with
+# node site/scripts/take-spec.ts <file> (see README.md), never by hand.
+
+openapi: 3.0.1
+info:
+  title: BlocPalX Exchange API
+  description: |+
+    A (mostly) Binance Compatible Wallet & Spot Trading API
+
+    In-Depth documentation for: <a href='https://github.com/Blocpal-Inc/exchange-api-docs/blob/master/docs/rest-api.md' target='_blank'>How to use the REST API</a> (currently missing /sapi/ wallet endpoints)
+
+    In-Depth documentation for: <a href='https://github.com/Blocpal-Inc/exchange-api-docs/blob/master/docs/user-data-stream.md' target='_blank'>How to use the User Data Streams</a>
+
+    In-Depth documentation for: <a href='https://github.com/Blocpal-Inc/exchange-api-docs/blob/master/docs/web-socket-streams.md' target='_blank'>How to use the Market Data Streams</a>
+
+    In-Depth documentation for: <a href='https://github.com/Blocpal-Inc/exchange-api-docs/blob/master/docs/errors.md' target='_blank'>Errors</a>
+
+  version: 3.0.0
+externalDocs:
+  description: Reference Binance API documentation (good reference for the /sapi/ wallet REST API endpoints)
+  url: https://binance-docs.github.io/apidocs/spot/en/#general-info
+servers:
+  - url: https://api-sandbox.blocpal.com
+  - url: https://api.blocpal.com
+tags:
+  - name: General Endpoints
+  - name: Wallet Endpoints
+  - name: User Data Stream
+  - name: Market Data Endpoints
+  - name: Market Data Streams
+    description: "See: <a href='https://github.com/Blocpal-Inc/exchange-api-docs/blob/master/docs/web-socket-streams.md' target='_blank'>How to use the Market Data Streams</a>"
+  - name: Spot Trading Endpoints
+paths:
+  /api/v3/userDataStream:
+    put:
+      tags:
+        - User Data Stream
+      summary: Send a keepalive notice for a user data stream, extends the life of the stream by 60 minutes
+      operationId: keepAliveUserDataStream
+      parameters:
+        - name: listenKey
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+    post:
+      tags:
+        - User Data Stream
+      summary: Create a new user data stream
+      operationId: startUserDataStream
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListenKeyDto"
+    delete:
+      tags:
+        - User Data Stream
+      summary: Close and invalidate an open user data stream
+      operationId: closeAliveUserDataStream
+      parameters:
+        - name: listenKey
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v1/userDataStream:
+    put:
+      tags:
+        - User Data Stream
+      summary: Send a keepalive notice for a user data stream, extends the life of the stream by 60 minutes
+      operationId: keepAliveUserDataStream_1
+      parameters:
+        - name: listenKey
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+    post:
+      tags:
+        - User Data Stream
+      summary: Create a new user data stream
+      operationId: startUserDataStream_1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListenKeyDto"
+      deprecated: true
+    delete:
+      tags:
+        - User Data Stream
+      summary: Close and invalidate an open user data stream
+      operationId: closeAliveUserDataStream_1
+      parameters:
+        - name: listenKey
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /wapi/v3/withdraw.html:
+    post:
+      tags:
+        - Wallet Endpoints
+      summary: Request a withdrawal
+      operationId: withdrawalRequest
+      parameters:
+        - name: network
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: address
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: addressTag
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: amount
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: name
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WapiV3WithdrawRespDto"
+      deprecated: true
+  /sapi/v1/capital/withdraw/apply:
+    post:
+      tags:
+        - Wallet Endpoints
+      summary: Request a withdrawal
+      operationId: withdrawalRequest_1
+      parameters:
+        - name: coin
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: withdrawOrderId
+          in: query
+          description: client id for withdraw
+          required: false
+          schema:
+            type: string
+            description: client id for withdraw
+        - name: network
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: address
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: addressTag
+          in: query
+          description: Secondary address identifier for coins like XRP,XMR etc.
+          required: false
+          schema:
+            type: string
+            description: Secondary address identifier for coins like XRP,XMR etc.
+        - name: amount
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: transactionFeeFlag
+          in: query
+          description: When making internal transfer, true for returning the fee to the destination account; false for returning the fee back to the departure account. Default false.
+          required: false
+          schema:
+            type: string
+            description: When making internal transfer, true for returning the fee to the destination account; false for returning the fee back to the departure account. Default false.
+        - name: name
+          in: query
+          description: Description of the address. The upper limit of the address book is 200. Exceeding the limit will cause withdrawal failure. Space in name should be encoded into %20.
+          required: false
+          schema:
+            type: string
+            description: Description of the address. The upper limit of the address book is 200. Exceeding the limit will cause withdrawal failure. Space in name should be encoded into %20.
+        - name: walletType
+          in: query
+          description: The wallet type for withdraw，0-spot wallet ，1-funding wallet. Default walletType is the current "selected wallet" under wallet->Fiat and Spot/Funding->Deposit
+          required: false
+          schema:
+            type: string
+            description: The wallet type for withdraw，0-spot wallet ，1-funding wallet. Default walletType is the current "selected wallet" under wallet->Fiat and Spot/Funding->Deposit
+        - name: code
+          in: query
+          description: Required when you have turned on 2FA API Withdrawal in your Account Profile Security
+          required: false
+          schema:
+            type: string
+            description: Required when you have turned on 2FA API Withdrawal in your Account Profile Security
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1WithdrawRespDto"
+  /bapi/v1/wallet/deposit:
+    post:
+      tags:
+        - Wallet Endpoints
+      summary: Request a deposit
+      operationId: depositRequest
+      parameters:
+        - name: asset
+          in: query
+          description: The asset to use for this deposit
+          required: false
+          schema:
+            type: string
+            description: The asset to use for this deposit
+        - name: clientDepositId
+          in: query
+          description: The ID of the deposit in your system
+          required: false
+          schema:
+            type: string
+            description: The ID of the deposit in your system
+        - name: network
+          in: query
+          description: The network to use for this deposit
+          required: false
+          schema:
+            type: string
+            description: The network to use for this deposit
+        - name: address
+          in: query
+          description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER); left out, the email address on the account is used. On an organization account an active member's own email address is accepted too: the request goes to that member, the deposit is credited to the organization account that asked"
+          required: false
+          schema:
+            type: string
+            description: "The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER); left out, the email address on the account is used. On an organization account an active member's own email address is accepted too: the request goes to that member, the deposit is credited to the organization account that asked"
+        - name: addressTag
+          in: query
+          description: The address (aka account) tag or memo
+          required: false
+          schema:
+            type: string
+            description: The address (aka account) tag or memo
+        - name: amount
+          in: query
+          description: The amount to deposit
+          required: false
+          schema:
+            type: string
+            description: The amount to deposit
+        - name: name
+          in: query
+          description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept
+          required: false
+          schema:
+            type: string
+            description: The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept
+        - name: code
+          in: query
+          description: 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account
+          required: false
+          schema:
+            type: string
+            description: 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BapiV1DepositRespDto"
+  /api/v3/order:
+    get:
+      tags:
+        - Spot Trading Endpoints
+      summary: Request the records for an order
+      operationId: getOrder
+      parameters:
+        - name: orderId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: origClientOrderId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiRestOrderDto"
+    post:
+      tags:
+        - Spot Trading Endpoints
+      summary: Place an order
+      operationId: newOrder
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: side
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - BUY
+              - SELL
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - LIMIT
+              - MARKET
+              - STOP_LOSS
+              - STOP_LOSS_LIMIT
+              - TAKE_PROFIT
+              - TAKE_PROFIT_LIMIT
+              - TRAILING_STOP
+              - TRAILING_STOP_LIMIT
+              - LIMIT_MAKER
+        - name: timeInForce
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - GTC
+              - IOC
+              - FOK
+        - name: quantity
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: quoteOrderQty
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: price
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: newClientOrderId
+          in: query
+          description: A unique id among open orders. Automatically generated if not sent.
+          required: false
+          schema:
+            type: string
+        - name: stopPrice
+          in: query
+          description: Used with STOP_LOSS, STOP_LOSS_LIMIT, TAKE_PROFIT, and TAKE_PROFIT_LIMIT orders.
+          required: false
+          schema:
+            type: number
+        - name: icebergQty
+          in: query
+          description: Used with LIMIT, STOP_LOSS_LIMIT, and TAKE_PROFIT_LIMIT to create an iceberg order.
+          required: false
+          schema:
+            type: number
+        - name: newOrderRespType
+          in: query
+          description: Set the response JSON. ACK, RESULT, or FULL; MARKET and LIMIT order types default to FULL, all other orders default to ACK.
+          required: false
+          schema:
+            type: string
+            default: RESULT
+            enum:
+              - ACK
+              - RESULT
+              - FULL
+        - name: recvWindow
+          in: query
+          description: The value cannot be greater than 60000
+          required: false
+          schema:
+            type: integer
+            format: int64
+            default: 5000
+        - name: timestamp
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+    delete:
+      tags:
+        - Spot Trading Endpoints
+      summary: Cancel an order
+      operationId: cancelOrder
+      parameters:
+        - name: orderId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: origClientOrderId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: newClientOrderId
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v3/order/test:
+    post:
+      tags:
+        - Spot Trading Endpoints
+      summary: Place a test order
+      operationId: newTestOrder
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: side
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - BUY
+              - SELL
+        - name: type
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - LIMIT
+              - MARKET
+              - STOP_LOSS
+              - STOP_LOSS_LIMIT
+              - TAKE_PROFIT
+              - TAKE_PROFIT_LIMIT
+              - TRAILING_STOP
+              - TRAILING_STOP_LIMIT
+              - LIMIT_MAKER
+        - name: timeInForce
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - GTC
+              - IOC
+              - FOK
+        - name: quantity
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: quoteOrderQty
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: price
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: newClientOrderId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: stopPrice
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: icebergQty
+          in: query
+          required: false
+          schema:
+            type: number
+        - name: newOrderResponseType
+          in: query
+          required: false
+          schema:
+            type: string
+            default: RESULT
+            enum:
+              - ACK
+              - RESULT
+              - FULL
+        - name: recvWindow
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+            default: 5000
+        - name: timestamp
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+  /wapi/v3/withdrawHistory.html:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve account withdrawal history
+      operationId: getWithdrawalHistory
+      parameters:
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - EMAIL_SENT
+              - CANCELLED
+              - AWAITING_APPROVAL
+              - REJECTED
+              - PROCESSING
+              - FAILURE
+              - COMPLETED
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WapiV3WithdrawHistoryRespDto"
+      deprecated: true
+  /wapi/v3/systemStatus.html:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve the current system status
+      operationId: getSystemStatus
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /wapi/v3/depositHistory.html:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve account deposit history
+      operationId: getDepositHistory
+      parameters:
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WapiV3DepositHistoryRespDto"
+      deprecated: true
+  /wapi/v3/depositAddress.html:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Request a deposit address
+      operationId: getDepositAddress
+      parameters:
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WapiV3DepositAddressRespDto"
+      deprecated: true
+  /sapi/v3/asset/getUserAsset:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve detailed user balance information
+      operationId: getUserAsset
+      parameters:
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: needBtcValuation
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SapiV3GetUserAssetBalance"
+  /sapi/v1/system/status:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve system status
+      operationId: getSystemStatus_1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /sapi/v1/capital/withdraw/history:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve withdrawal history records
+      operationId: getWithdrawalHistory_1
+      parameters:
+        - name: coin
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: withdrawOrderId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: "(0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 5: Failure, 6: Completed)"
+          required: false
+          schema:
+            type: string
+            description: "(0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 5: Failure, 6: Completed)"
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          in: query
+          description: "Default: 1000, Max: 1000"
+          required: false
+          schema:
+            type: string
+            description: "Default: 1000, Max: 1000"
+        - name: startTime
+          in: query
+          description: "Default: 90 days from current timestamp"
+          required: false
+          schema:
+            type: string
+            description: "Default: 90 days from current timestamp"
+        - name: endTime
+          in: query
+          description: "Default: present timestamp"
+          required: false
+          schema:
+            type: string
+            description: "Default: present timestamp"
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SapiV1WithdrawHistoryItem"
+  /sapi/v1/capital/deposit/hisrec:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve deposit history records
+      operationId: getDepositHistory_1
+      parameters:
+        - name: coin
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: "(0: Pending, 1: Success, 6: Credited but cannot withdraw, 7: Wrong Deposit, 8: Waiting User confirm)"
+          required: false
+          schema:
+            type: string
+            description: "(0: Pending, 1: Success, 6: Credited but cannot withdraw, 7: Wrong Deposit, 8: Waiting User confirm)"
+        - name: startTime
+          in: query
+          description: "Default: 90 days from current timestamp"
+          required: false
+          schema:
+            type: string
+            description: "Default: 90 days from current timestamp"
+        - name: endTime
+          in: query
+          description: "Default: present timestamp"
+          required: false
+          schema:
+            type: string
+            description: "Default: present timestamp"
+        - name: offset
+          in: query
+          description: Default:0
+          required: false
+          schema:
+            type: string
+            description: Default:0
+        - name: limit
+          in: query
+          description: Default:1000, Max:1000
+          required: false
+          schema:
+            type: string
+            description: Default:1000, Max:1000
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SapiV1DepositHistoryItem"
+  /sapi/v1/capital/deposit/address:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Request a deposit address
+      operationId: getDepositAddress_1
+      parameters:
+        - name: coin
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: network
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1DepositAddressRespDto"
+  /sapi/v1/capital/config/getall:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve information regarding all assets available to the user
+      operationId: getAllCoinsInfo
+      parameters:
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SapiV1CoinInformation"
+  /sapi/v1/asset/tradeFee:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve general asset trade fee information
+      operationId: getTradeFee
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SapiV1TradeFeeItem"
+  /sapi/v1/asset/assetDetail:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve general asset information
+      operationId: getAssetDetail
+      parameters:
+        - name: asset
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: "#/components/schemas/SapiV1AssetDetailItem"
+  /sapi/v1/accountSnapshot:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve account balances - note - historic snapshots have not yet been implemented
+      operationId: getAccountSnapshot
+      parameters:
+        - name: type
+          in: query
+          description: '"SPOT", "MARGIN", "FUTURES"'
+          required: true
+          schema:
+            type: string
+            description: '"SPOT", "MARGIN", "FUTURES"'
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: min 7, max 30, default 7
+          required: true
+          schema:
+            type: string
+            description: min 7, max 30, default 7
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1AccountSnapshotRespDto"
+  /sapi/v1/account/status:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve the account status
+      operationId: getAccountStatus
+      parameters:
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /sapi/v1/account/disableFastWithdrawSwitch:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Toggle internal transaction functionality
+      operationId: setFastWithdrawalSwitch
+      parameters:
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerEmptyRespDto"
+  /sapi/v1/account/enableFastWithdrawSwitch:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Toggle internal transaction functionality
+      operationId: setFastWithdrawalSwitch_1
+      parameters:
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerEmptyRespDto"
+  /sapi/v1/account/apiTradingStatus:
+    get:
+      tags:
+        - Wallet Endpoints
+      summary: Retrieve account trading status information
+      operationId: getApiTradingStatus
+      parameters:
+        - name: recvWindow
+          in: query
+          description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+          required: false
+          schema:
+            type: string
+            description: Number of milliseconds after the timestamp that the request is valid for - Default 5000 - Max 60,000
+        - name: timestamp
+          in: query
+          description: The timestamp the request was sent - in milliseconds
+          required: true
+          schema:
+            type: string
+            description: The timestamp the request was sent - in milliseconds
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SapiV1ApiTradingStatusRespDto"
+  /bapi/v1/assetPrice:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request current USD price for a single asset
+      operationId: assetPrice
+      parameters:
+        - name: asset
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceDto"
+  /bapi/v1/allAssetPrices:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: List of current USD prices for all known assets
+      operationId: allAssetPrices
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                uniqueItems: true
+                type: array
+                items:
+                  $ref: "#/components/schemas/PriceDto"
+  /api/v3/trades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request recent trade history
+      operationId: getTrades
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestTradeDto"
+  /api/v3/time:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request the server time
+      operationId: getServerTime
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerTimeRespDto"
+  /api/v3/ticker/bookTicker:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request the top bid and ask price and depth on a trade pair
+      operationId: getBookTicker
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v3/ticker/allPrices:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request current price for a trade pair
+      operationId: getPrice
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v3/ticker/price:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request current price for a trade pair
+      operationId: getPrice_1
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v3/ticker/24hr:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request 24h price statistics
+      operationId: get24hTickers
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/v3/regions:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request a list of regions
+      operationId: listRegions
+      parameters:
+        - name: country
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+  /api/v3/ping:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request a pong
+      operationId: getServerPing
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerEmptyRespDto"
+  /api/v3/openOrders:
+    get:
+      tags:
+        - Spot Trading Endpoints
+      summary: Request a list of open orders
+      operationId: getOpenOrders
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestOrderDto"
+    delete:
+      tags:
+        - Spot Trading Endpoints
+      summary: Cancel open orders as a group
+      operationId: deleteOpenOrders
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiCancelOrderRespDto"
+  /api/v3/myTrades:
+    get:
+      tags:
+        - Spot Trading Endpoints
+      summary: Request a list of trades on an account
+      operationId: getAccountTradeList
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: orderId
+          in: query
+          description: This can only be used in combination with symbol.
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: fromId
+          in: query
+          description: TradeId to fetch from. Default gets most recent trades.
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: Default 500; max 1000.
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+        - name: recvWindow
+          in: query
+          description: The value cannot be greater than 60000
+          required: false
+          schema:
+            type: integer
+            format: int64
+            default: 5000
+        - name: timestamp
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AccountTradeInfoDto"
+  /api/v3/klines:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request candlestick data
+      operationId: getKlines
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: interval
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONArray"
+  /api/v3/historicalTrades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request historic trade history
+      operationId: getHistoricTrades
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: fromId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestTradeDto"
+  /api/v3/exchangeInfo:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request exchange information
+      operationId: getExchangeInfo
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExchangeInfoDto"
+  /api/v3/depth:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request market depth
+      operationId: getDepth
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiStreamPartialBookDepthDto"
+  /api/v3/countries:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request a list of countries
+      operationId: listCountry
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+  /api/v3/avgPrice:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request average price for a trade pair
+      operationId: getAveragePrice
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiRestAveragePriceDto"
+  /api/v3/allOrders:
+    get:
+      tags:
+        - Spot Trading Endpoints
+      summary: Request a list of orders (active, cancelled, or filled)
+      operationId: getAllOrders
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: orderId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: Default 500; max 500.
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestOrderDto"
+  /api/v3/aggTrades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request aggregated trade history
+      operationId: getAggTrades
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: fromId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestAggTradeDto"
+  /api/v3/account:
+    get:
+      tags:
+        - Spot Trading Endpoints
+      summary: Request current account information
+      operationId: getCurrentAccountInfo
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WapiV3AccountInfo"
+  /api/v1/trades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request recent trade history
+      operationId: getTrades_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestTradeDto"
+      deprecated: true
+  /api/v1/time:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request the server time
+      operationId: getServerTime_1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerTimeRespDto"
+      deprecated: true
+  /api/v1/ticker/allPrices:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request current price for a trade pair
+      operationId: getPrice_2
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /api/v1/ticker/price:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request current price for a trade pair
+      operationId: getPrice_3
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /api/v1/ticker/bookTicker:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request the top bid and ask price and depth on a trade pair
+      operationId: getBookTicker_1
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /api/v1/ticker/allBookTickers:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request the top bid and ask price and depth on a trade pair
+      operationId: getBookTicker_2
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /api/v1/ticker/24hr:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request 24h price statistics
+      operationId: get24hTickers_1
+      parameters:
+        - name: symbol
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+      deprecated: true
+  /api/v1/ping:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request a pong
+      operationId: getServerPing_1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServerEmptyRespDto"
+      deprecated: true
+  /api/v1/klines:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request candlestick data
+      operationId: getKlines_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: interval
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: startTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONArray"
+      deprecated: true
+  /api/v1/historicalTrades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request historic trade history
+      operationId: getHistoricTrades_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: fromId
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestTradeDto"
+      deprecated: true
+  /api/v1/exchangeInfo:
+    get:
+      tags:
+        - General Endpoints
+      summary: Request exchange information
+      operationId: getExchangeInfo_1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExchangeInfoDto"
+      deprecated: true
+  /api/v1/depth:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request market depth
+      operationId: getDepth_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 100
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiStreamPartialBookDepthDto"
+      deprecated: true
+  /api/v1/avgPrice:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request average price for a trade pair
+      operationId: getAveragePrice_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiRestAveragePriceDto"
+      deprecated: true
+  /api/v1/aggTrades:
+    get:
+      tags:
+        - Market Data Endpoints
+      summary: Request aggregated trade history
+      operationId: getAggTrades_1
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: fromId
+          in: query
+          description: id to get aggregate trades from INCLUSIVE.
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: startTime
+          in: query
+          description: Timestamp in ms to get aggregate trades from INCLUSIVE.
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: endTime
+          in: query
+          description: Timestamp in ms to get aggregate trades until INCLUSIVE.
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: limit
+          in: query
+          description: Default 500; max 1000.
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 500
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiRestAggTradeDto"
+      deprecated: true
+components:
+  schemas:
+    WapiV3WithdrawRespDto:
+      type: object
+      properties:
+        msg:
+          type: string
+        success:
+          type: boolean
+        id:
+          type: string
+    SapiV1WithdrawRespDto:
+      type: object
+      properties:
+        msg:
+          type: string
+        success:
+          type: boolean
+        id:
+          type: string
+          description: The exchange withdrawal id
+      description: Withdrawal Response
+    BapiV1DepositRespDto:
+      type: object
+      properties:
+        msg:
+          type: string
+        success:
+          type: boolean
+        id:
+          type: string
+          description: The exchange deposit id
+        depositCompletionLink:
+          type: string
+          description: "A page the user must open to complete the deposit, when the network's provider needs one (ETRANSFER: the Interac e-Transfer request the user approves at their bank). Absent on every other network."
+      description: Deposit Response
+    ListenKeyDto:
+      type: object
+      properties:
+        listenKey:
+          type: string
+    WapiV3WithdrawHistoryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        amount:
+          type: string
+        address:
+          type: string
+        addressTag:
+          type: string
+        asset:
+          type: string
+        txId:
+          type: string
+        applyTime:
+          type: string
+        successTime:
+          type: string
+        status:
+          type: integer
+          format: int32
+    WapiV3WithdrawHistoryRespDto:
+      type: object
+      properties:
+        withdrawList:
+          type: array
+          items:
+            $ref: "#/components/schemas/WapiV3WithdrawHistoryItem"
+        success:
+          type: boolean
+        msg:
+          type: string
+    WapiV3DepositHistoryItem:
+      type: object
+      properties:
+        insertTime:
+          type: integer
+          format: int64
+        amount:
+          type: number
+        asset:
+          type: string
+        address:
+          type: string
+        addressTag:
+          type: string
+        txId:
+          type: string
+        status:
+          type: integer
+          format: int32
+    WapiV3DepositHistoryRespDto:
+      type: object
+      properties:
+        depositList:
+          type: array
+          items:
+            $ref: "#/components/schemas/WapiV3DepositHistoryItem"
+        success:
+          type: boolean
+        msg:
+          type: string
+    WapiV3DepositAddressRespDto:
+      type: object
+      properties:
+        address:
+          type: string
+        addressTag:
+          type: string
+        asset:
+          type: string
+        success:
+          type: boolean
+        msg:
+          type: string
+    SapiV3GetUserAssetBalance:
+      type: object
+      properties:
+        asset:
+          type: string
+        free:
+          type: string
+        locked:
+          type: string
+        freeze:
+          type: string
+        withdrawing:
+          type: string
+        ipoable:
+          type: string
+        btcValuation:
+          type: string
+    SapiV1WithdrawHistoryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        amount:
+          type: string
+        address:
+          type: string
+        addressTag:
+          type: string
+        coin:
+          type: string
+        txId:
+          type: string
+        withdrawOrderId:
+          type: string
+        network:
+          type: string
+        transferType:
+          type: integer
+          format: int32
+        transactionFee:
+          type: string
+        confirmNo:
+          type: integer
+          format: int32
+        applyTime:
+          type: string
+        status:
+          type: integer
+          format: int32
+        info:
+          type: string
+    SapiV1DepositHistoryItem:
+      type: object
+      properties:
+        amount:
+          type: string
+        coin:
+          type: string
+        network:
+          type: string
+        status:
+          type: integer
+          format: int32
+        address:
+          type: string
+        addressTag:
+          type: string
+        txId:
+          type: string
+        insertTime:
+          type: integer
+          format: int64
+        transferType:
+          type: integer
+          format: int32
+        confirmTimes:
+          type: string
+        unlockConfirm:
+          type: string
+    SapiV1DepositAddressRespDto:
+      type: object
+      properties:
+        address:
+          type: string
+        tag:
+          type: string
+        coin:
+          type: string
+        url:
+          type: string
+    SapiV1BlockchainNetworkItem:
+      type: object
+      properties:
+        withdrawIntegerMultiple:
+          type: string
+        withdrawMax:
+          type: string
+        resetAddressStatus:
+          type: boolean
+        addressRegex:
+          type: string
+        coin:
+          type: string
+        depositDesc:
+          type: string
+        depositEnable:
+          type: boolean
+        isDefault:
+          type: boolean
+        memoRegex:
+          type: string
+        minConfirm:
+          type: integer
+          format: int32
+        name:
+          type: string
+        network:
+          type: string
+        specialTips:
+          type: string
+        unLockConfirm:
+          type: integer
+          format: int32
+        withdrawDesc:
+          type: string
+        withdrawEnable:
+          type: boolean
+        withdrawFee:
+          type: string
+        withdrawMin:
+          type: string
+        sameAddress:
+          type: boolean
+    SapiV1CoinInformation:
+      type: object
+      properties:
+        freeze:
+          type: string
+        ipoable:
+          type: string
+        ipoing:
+          type: string
+        storage:
+          type: string
+        coin:
+          type: string
+        depositAllEnable:
+          type: boolean
+        free:
+          type: string
+        isLegalMoney:
+          type: boolean
+        locked:
+          type: string
+        name:
+          type: string
+        trading:
+          type: boolean
+        withdrawAllEnable:
+          type: boolean
+        withdrawing:
+          type: string
+        networkList:
+          type: array
+          items:
+            $ref: "#/components/schemas/SapiV1BlockchainNetworkItem"
+    SapiV1TradeFeeItem:
+      type: object
+      properties:
+        symbol:
+          type: string
+        makerCommission:
+          type: string
+        takerCommission:
+          type: string
+    SapiV1AssetDetailItem:
+      type: object
+      properties:
+        minWithdrawAmount:
+          type: string
+        depositStatus:
+          type: boolean
+        withdrawFee:
+          type: string
+        withdrawStatus:
+          type: boolean
+        depositTip:
+          type: string
+    Balance:
+      type: object
+      properties:
+        asset:
+          type: string
+        free:
+          type: string
+        locked:
+          type: string
+        orderLocked:
+          type: string
+        withdrawLocked:
+          type: string
+    SapiV1AccountBalancesItem:
+      type: object
+      properties:
+        totalAssetOfBtc:
+          type: string
+        balances:
+          type: array
+          items:
+            $ref: "#/components/schemas/Balance"
+    SapiV1AccountSnapshotItem:
+      type: object
+      properties:
+        type:
+          type: string
+        data:
+          $ref: "#/components/schemas/SapiV1AccountBalancesItem"
+        updateTime:
+          type: integer
+          format: int64
+    SapiV1AccountSnapshotRespDto:
+      type: object
+      properties:
+        msg:
+          type: string
+        code:
+          type: integer
+          format: int32
+        snapshotVos:
+          type: array
+          items:
+            $ref: "#/components/schemas/SapiV1AccountSnapshotItem"
+    ServerEmptyRespDto:
+      type: object
+    SapiV1ApiTradingStatusRespDto:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/TradingStatus"
+    TradingStatus:
+      type: object
+      properties:
+        plannedRecoverTime:
+          type: integer
+          format: int32
+        triggerCondition:
+          $ref: "#/components/schemas/TriggerCondition"
+        updateTime:
+          type: integer
+          format: int64
+        locked:
+          type: boolean
+    TriggerCondition:
+      type: object
+      properties:
+        gcr:
+          type: integer
+          format: int32
+        ifer:
+          type: integer
+          format: int32
+        ufr:
+          type: integer
+          format: int32
+    PriceDto:
+      type: object
+      properties:
+        currency:
+          type: string
+        price:
+          type: number
+        circulating_supply:
+          type: number
+    ApiRestTradeDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        price:
+          type: string
+        qty:
+          type: string
+        time:
+          type: integer
+          format: int64
+        buyerMaker:
+          type: boolean
+        bestMatch:
+          type: boolean
+    ServerTimeRespDto:
+      type: object
+      properties:
+        serverTime:
+          type: integer
+          format: int64
+    ApiRestOrderDto:
+      type: object
+      properties:
+        symbol:
+          type: string
+        orderId:
+          type: integer
+          format: int64
+        orderListId:
+          type: integer
+          format: int64
+        clientOrderId:
+          type: string
+        price:
+          type: string
+        origQty:
+          type: string
+        executedQty:
+          type: string
+        cummulativeQuoteQty:
+          type: string
+        status:
+          type: string
+        timeInForce:
+          type: string
+        type:
+          type: string
+        side:
+          type: string
+        stopPrice:
+          type: string
+        trailingStopPercent:
+          type: string
+        icebergQty:
+          type: string
+        time:
+          type: integer
+          format: int64
+        updateTime:
+          type: integer
+          format: int64
+        origQuoteOrderQty:
+          type: string
+        commission:
+          type: string
+        commissionAsset:
+          type: string
+        isWorking:
+          type: boolean
+    AccountTradeInfoDto:
+      type: object
+      properties:
+        symbol:
+          type: string
+        id:
+          type: integer
+          format: int64
+        orderId:
+          type: integer
+          format: int64
+        price:
+          type: string
+        qty:
+          type: string
+        quoteQty:
+          type: string
+        commission:
+          type: string
+        commissionAsset:
+          type: string
+        time:
+          type: integer
+          format: int64
+        isBuyer:
+          type: boolean
+        isMaker:
+          type: boolean
+        isBestMatch:
+          type: boolean
+    JSONArray:
+      type: array
+      properties:
+        empty:
+          type: boolean
+      items:
+        type: object
+    AssetFilter:
+      type: object
+      properties:
+        filterType:
+          type: string
+          enum:
+            - PRICE_FILTER
+            - LOT_SIZE
+            - MIN_NOTIONAL
+            - MAX_NUM_ORDERS
+            - MAX_ALGO_ORDERS
+            - MAX_NUM_ALGO_ORDERS
+            - ICEBERG_PARTS
+            - PERCENT_PRICE
+            - MARKET_LOT_SIZE
+            - MAX_NUM_ICEBERG_ORDERS
+            - EXCHANGE_MAX_NUM_ORDERS
+            - EXCHANGE_MAX_NUM_ALGO_ORDERS
+    ExchangeFilter:
+      type: object
+      properties:
+        filterType:
+          type: string
+          enum:
+            - PRICE_FILTER
+            - LOT_SIZE
+            - MIN_NOTIONAL
+            - MAX_NUM_ORDERS
+            - MAX_ALGO_ORDERS
+            - MAX_NUM_ALGO_ORDERS
+            - ICEBERG_PARTS
+            - PERCENT_PRICE
+            - MARKET_LOT_SIZE
+            - MAX_NUM_ICEBERG_ORDERS
+            - EXCHANGE_MAX_NUM_ORDERS
+            - EXCHANGE_MAX_NUM_ALGO_ORDERS
+    ExchangeInfoDto:
+      type: object
+      properties:
+        timezone:
+          type: string
+        serverTime:
+          type: integer
+          format: int64
+        rateLimits:
+          type: array
+          items:
+            $ref: "#/components/schemas/RateLimiter"
+        exchangeFilters:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExchangeFilter"
+        symbols:
+          type: array
+          items:
+            $ref: "#/components/schemas/SymbolConfigDto"
+    RateLimiter:
+      type: object
+      properties:
+        rateLimitType:
+          type: string
+          enum:
+            - NONE
+            - REQUEST_WEIGHT
+            - ORDERS
+            - RAW_REQUESTS
+        interval:
+          type: string
+          enum:
+            - SECOND
+            - MINUTE
+            - HOUR
+            - DAY
+        intervalNum:
+          type: integer
+          format: int32
+        limit:
+          type: integer
+          format: int64
+    SymbolConfigDto:
+      type: object
+      properties:
+        symbol:
+          type: string
+        status:
+          type: string
+        baseAsset:
+          type: string
+        baseAssetPrecision:
+          type: integer
+          format: int32
+        quoteAsset:
+          type: string
+        quotePrecision:
+          type: integer
+          format: int32
+        orderTypes:
+          type: array
+          items:
+            type: string
+            enum:
+              - LIMIT
+              - MARKET
+              - STOP_LOSS
+              - STOP_LOSS_LIMIT
+              - TAKE_PROFIT
+              - TAKE_PROFIT_LIMIT
+              - TRAILING_STOP
+              - TRAILING_STOP_LIMIT
+              - LIMIT_MAKER
+        extendedOrderTypes:
+          type: array
+          items:
+            type: string
+            enum:
+              - LIMIT
+              - MARKET
+              - STOP_LOSS
+              - STOP_LOSS_LIMIT
+              - TAKE_PROFIT
+              - TAKE_PROFIT_LIMIT
+              - TRAILING_STOP
+              - TRAILING_STOP_LIMIT
+              - LIMIT_MAKER
+        icebergAllowed:
+          type: boolean
+        ocoAllowed:
+          type: boolean
+        quoteOrderQtyMarketAllowed:
+          type: boolean
+        filters:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssetFilter"
+        spotTradingAllowed:
+          type: boolean
+        marginTradingAllowed:
+          type: boolean
+    ApiStreamPartialBookDepthDto:
+      type: object
+      properties:
+        lastUpdateId:
+          type: integer
+          format: int64
+        bids:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+        asks:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+    ApiRestAveragePriceDto:
+      type: object
+      properties:
+        mins:
+          type: integer
+          format: int32
+        price:
+          type: string
+    ApiRestAggTradeDto:
+      type: object
+      properties:
+        aggTradeId:
+          type: integer
+          format: int64
+        price:
+          type: string
+        quantity:
+          type: string
+        firstTradeId:
+          type: integer
+          format: int64
+        lastTradeId:
+          type: integer
+          format: int64
+        timestamp:
+          type: integer
+          format: int64
+        buyerMaker:
+          type: boolean
+        bestMatch:
+          type: boolean
+    WapiV3AccountInfo:
+      type: object
+      properties:
+        makerCommission:
+          type: number
+        takerCommission:
+          type: number
+        buyerCommission:
+          type: number
+        sellerCommission:
+          type: number
+        canTrade:
+          type: boolean
+        canWithdraw:
+          type: boolean
+        canDeposit:
+          type: boolean
+        updateTime:
+          type: integer
+          format: int64
+        balances:
+          type: array
+          items:
+            $ref: "#/components/schemas/Balance"
+    ApiCancelOrderRespDto:
+      type: object
+      properties:
+        symbol:
+          type: string
+        origClientOrderId:
+          type: string
+        orderId:
+          type: integer
+          format: int64
+        orderListId:
+          type: integer
+          format: int64
+        clientOrderId:
+          type: string
+        price:
+          type: string
+        origQty:
+          type: string
+        executedQty:
+          type: string
+        cummulativeQuoteQty:
+          type: string
+        status:
+          type: string
+        timeInForce:
+          type: string
+        type:
+          type: string
+        side:
+          type: string

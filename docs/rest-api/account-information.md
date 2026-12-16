@@ -1,22 +1,12 @@
 ---
 title: Account information
-description: "Get current account information. Security type: USER_DATA."
-method: GET
+description: Get current account information.
+openapi: GET /api/v3/account
+security: USER_DATA
 ---
-
-```
-GET /api/v3/account (HMAC SHA256)
-```
 
 **Weight:**
 5
-
-## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 ## Response
 ```javascript

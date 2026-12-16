@@ -1,27 +1,14 @@
 ---
 title: Account trades
-description: "Get trades for a specific account and symbol. Security type: USER_DATA."
-method: GET
+description: Get trades for a specific account and symbol.
+openapi: GET /api/v3/myTrades
+security: USER_DATA
 ---
-
-```
-GET /api/v3/myTrades  (HMAC SHA256)
-```
 
 **Weight:**
 5 with symbol
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-startTime | LONG | NO |
-endTime | LONG | NO |
-fromId | LONG | NO | TradeId to fetch from. Default gets most recent trades.
-limit | INT | NO | Default 500; max 1000.
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 **Notes:**
 * If `fromId` is set, it will get orders >= that `fromId`.

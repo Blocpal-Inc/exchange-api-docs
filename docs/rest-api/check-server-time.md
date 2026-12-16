@@ -1,18 +1,11 @@
 ---
 title: Check server time
 description: Test connectivity to the Rest API and get the current server time.
-method: GET
+openapi: GET /api/v3/time
 ---
-
-```
-GET /api/v3/time
-```
 
 **Weight:**
 1
-
-## Parameters
-NONE
 
 ## Response
 ```javascript

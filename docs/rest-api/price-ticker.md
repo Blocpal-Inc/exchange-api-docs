@@ -1,21 +1,13 @@
 ---
 title: Price ticker
 description: Latest price for a symbol or symbols.
-method: GET
+openapi: GET /api/v3/ticker/price
 ---
-
-```
-GET /api/v3/ticker/price
-```
 
 **Weight:**
 1 for a single symbol; **2** when the symbol parameter is omitted
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
 
 * If the symbol is not sent, prices for all symbols will be returned in an array.
 

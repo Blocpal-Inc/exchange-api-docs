@@ -1,22 +1,17 @@
 ---
 title: Recent trades
 description: Get recent trades (up to last 500).
-method: GET
+openapi: GET /api/v3/trades
 ---
-
-```
-GET /api/v3/trades
-```
 
 **Weight:**
 1
 
 ## Parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-limit | INT | NO | Default 500; max 1000.
+Name | Description
+------------ | ------------
+limit | Default 500; max 1000.
 
 ## Response
 ```javascript

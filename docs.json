@@ -9,6 +9,15 @@
   },
   "favicon": "/images/favicon.svg",
   "social": "/images/share-card.png",
+  "openapi": {
+    "file": "openapi/exchange-api.yaml",
+    "server": "https://api.blocpal.com",
+    "leftOut": [
+      "POST /bapi/swap/create",
+      "GET /bapi/swap/get",
+      "DELETE /bapi/swap/cancel"
+    ]
+  },
   "appearance": {
     "default": "system"
   },
@@ -92,7 +101,9 @@
             "pages": [
               "docs/rest-api/test-connectivity",
               "docs/rest-api/check-server-time",
-              "docs/rest-api/exchange-information"
+              "docs/rest-api/exchange-information",
+              "docs/rest-api/countries",
+              "docs/rest-api/regions"
             ]
           },
           {
@@ -106,7 +117,11 @@
               "docs/rest-api/current-average-price",
               "docs/rest-api/24hr-ticker-statistics",
               "docs/rest-api/price-ticker",
-              "docs/rest-api/order-book-ticker"
+              "docs/rest-api/all-prices",
+              "docs/rest-api/order-book-ticker",
+              "docs/rest-api/all-book-tickers",
+              "docs/rest-api/asset-price",
+              "docs/rest-api/all-asset-prices"
             ]
           },
           {
@@ -115,8 +130,7 @@
               "docs/rest-api/new-order",
               "docs/rest-api/test-new-order",
               "docs/rest-api/cancel-order",
-              "docs/rest-api/new-oco",
-              "docs/rest-api/cancel-oco"
+              "docs/rest-api/cancel-open-orders"
             ]
           },
           {
@@ -124,10 +138,7 @@
             "pages": [
               "docs/rest-api/query-order",
               "docs/rest-api/open-orders",
-              "docs/rest-api/all-orders",
-              "docs/rest-api/query-oco",
-              "docs/rest-api/open-ocos",
-              "docs/rest-api/all-ocos"
+              "docs/rest-api/all-orders"
             ]
           },
           {
@@ -159,47 +170,51 @@
           {
             "group": "System",
             "pages": [
-              "docs/wapi-api/system-status"
+              "docs/wallet/system-status"
+            ]
+          },
+          {
+            "group": "Coins and fees",
+            "pages": [
+              "docs/wallet/all-coins",
+              "docs/wallet/asset-detail",
+              "docs/wallet/trade-fee"
             ]
           },
           {
             "group": "Deposits",
             "pages": [
-              "docs/wapi-api/deposit-address",
-              "docs/wapi-api/deposit-history"
+              "docs/wallet/deposit-address",
+              "docs/wallet/deposit-history",
+              "docs/wallet/request-a-deposit"
             ]
           },
           {
             "group": "Withdrawals",
             "pages": [
-              "docs/wapi-api/withdraw",
-              "docs/wapi-api/withdraw-history"
+              "docs/wallet/withdraw",
+              "docs/wallet/withdraw-history"
             ]
           },
           {
             "group": "Account",
             "pages": [
-              "docs/wapi-api/account-status",
-              "docs/wapi-api/api-trading-status",
-              "docs/wapi-api/trade-fee"
+              "docs/wallet/account-status",
+              "docs/wallet/api-trading-status",
+              "docs/wallet/account-snapshot",
+              "docs/wallet/user-assets",
+              "docs/wallet/enable-fast-withdraw",
+              "docs/wallet/disable-fast-withdraw"
             ]
           },
           {
-            "group": "Assets",
+            "group": "Older /wapi/ calls",
             "pages": [
-              "docs/wapi-api/asset-detail",
-              "docs/wapi-api/dust-log",
-              "docs/wapi-api/dust-transfer",
-              "docs/wapi-api/asset-dividend-record"
-            ]
-          },
-          {
-            "group": "Sub-accounts",
-            "pages": [
-              "docs/wapi-api/sub-account-list",
-              "docs/wapi-api/sub-account-assets",
-              "docs/wapi-api/sub-account-transfer",
-              "docs/wapi-api/sub-account-transfer-history"
+              "docs/wapi-api/system-status",
+              "docs/wapi-api/deposit-address",
+              "docs/wapi-api/deposit-history",
+              "docs/wapi-api/withdraw",
+              "docs/wapi-api/withdraw-history"
             ]
           }
         ]
@@ -477,23 +492,23 @@
     },
     {
       "source": "/docs/rest-api#new-oco-trade",
-      "destination": "/docs/rest-api/new-oco"
+      "destination": "/docs/rest-api/new-order"
     },
     {
       "source": "/docs/rest-api#cancel-oco-trade",
-      "destination": "/docs/rest-api/cancel-oco"
+      "destination": "/docs/rest-api/cancel-order"
     },
     {
       "source": "/docs/rest-api#query-oco-user_data",
-      "destination": "/docs/rest-api/query-oco"
+      "destination": "/docs/rest-api/query-order"
     },
     {
       "source": "/docs/rest-api#query-all-oco-user_data",
-      "destination": "/docs/rest-api/all-ocos"
+      "destination": "/docs/rest-api/all-orders"
     },
     {
       "source": "/docs/rest-api#query-open-oco-user_data",
-      "destination": "/docs/rest-api/open-ocos"
+      "destination": "/docs/rest-api/open-orders"
     },
     {
       "source": "/docs/rest-api#account-information-user_data",
@@ -541,7 +556,7 @@
     },
     {
       "source": "/docs/wapi-api#account-status-user_data",
-      "destination": "/docs/wapi-api/account-status"
+      "destination": "/docs/wallet/account-status"
     },
     {
       "source": "/docs/wapi-api#system-status-system",
@@ -549,43 +564,43 @@
     },
     {
       "source": "/docs/wapi-api#account-api-trading-status-user_data",
-      "destination": "/docs/wapi-api/api-trading-status"
+      "destination": "/docs/wallet/api-trading-status"
     },
     {
       "source": "/docs/wapi-api#trade-fee-user_data",
-      "destination": "/docs/wapi-api/trade-fee"
+      "destination": "/docs/wallet/trade-fee"
     },
     {
       "source": "/docs/wapi-api#asset-detail-user_data",
-      "destination": "/docs/wapi-api/asset-detail"
+      "destination": "/docs/wallet/asset-detail"
     },
     {
       "source": "/docs/wapi-api#dustlog-user_data",
-      "destination": "/docs/wapi-api/dust-log"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#dust-transfer-user_data",
-      "destination": "/docs/wapi-api/dust-transfer"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#asset-dividend-record-user_data",
-      "destination": "/docs/wapi-api/asset-dividend-record"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#query-sub-account-listfor-master-account",
-      "destination": "/docs/wapi-api/sub-account-list"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#query-sub-account-transfer-historyfor-master-account",
-      "destination": "/docs/wapi-api/sub-account-transfer-history"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#sub-account-transferfor-master-account",
-      "destination": "/docs/wapi-api/sub-account-transfer"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/wapi-api#query-sub-account-assetsfor-master-account",
-      "destination": "/docs/wapi-api/sub-account-assets"
+      "destination": "/docs/wapi-api"
     },
     {
       "source": "/docs/web-socket-streams#aggregate-trade-streams",
@@ -758,6 +773,70 @@
     {
       "source": "/docs/nomics-api#response-7",
       "destination": "/docs/nomics-api/ticker#response"
+    },
+    {
+      "source": "/docs/rest-api/new-oco",
+      "destination": "/docs/rest-api/new-order"
+    },
+    {
+      "source": "/docs/rest-api/cancel-oco",
+      "destination": "/docs/rest-api/cancel-order"
+    },
+    {
+      "source": "/docs/rest-api/query-oco",
+      "destination": "/docs/rest-api/query-order"
+    },
+    {
+      "source": "/docs/rest-api/open-ocos",
+      "destination": "/docs/rest-api/open-orders"
+    },
+    {
+      "source": "/docs/rest-api/all-ocos",
+      "destination": "/docs/rest-api/all-orders"
+    },
+    {
+      "source": "/docs/wapi-api/account-status",
+      "destination": "/docs/wallet/account-status"
+    },
+    {
+      "source": "/docs/wapi-api/api-trading-status",
+      "destination": "/docs/wallet/api-trading-status"
+    },
+    {
+      "source": "/docs/wapi-api/trade-fee",
+      "destination": "/docs/wallet/trade-fee"
+    },
+    {
+      "source": "/docs/wapi-api/asset-detail",
+      "destination": "/docs/wallet/asset-detail"
+    },
+    {
+      "source": "/docs/wapi-api/dust-log",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/dust-transfer",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/asset-dividend-record",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/sub-account-list",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/sub-account-assets",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/sub-account-transfer",
+      "destination": "/docs/wapi-api"
+    },
+    {
+      "source": "/docs/wapi-api/sub-account-transfer-history",
+      "destination": "/docs/wapi-api"
     }
   ]
 }

@@ -1,19 +1,14 @@
 ---
 title: Start a user data stream
-description: "Start a new user data stream. Security type: USER_STREAM."
-method: POST
+description: Start a new user data stream.
+openapi: POST /api/v3/userDataStream
+security: USER_STREAM
 ---
 
-```
-POST /api/v3/userDataStream
-```
 Start a new user data stream. The stream will close after 60 minutes unless a keepalive is sent.
 
 **Weight:**
 1
-
-## Parameters
-NONE
 
 ## Response
 ```javascript

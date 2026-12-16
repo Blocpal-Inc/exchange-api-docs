@@ -1,7 +1,9 @@
 ---
-title: Wallet API (WAPI)
-description: Withdrawals, deposits, deposit addresses, account status and sub-accounts.
+title: Wallet API
+description: Deposits, withdrawals, coins and fees, and your account's status.
 ---
+
+The wallet calls are under `/sapi/`, and a deposit request is under `/bapi/`. The older `/wapi/v3/` calls still answer; they are listed last in the menu. What follows applies to both.
 
 ## General API information
 * The base endpoint is: **https://api.blocpal.com**

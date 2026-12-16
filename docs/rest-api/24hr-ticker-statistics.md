@@ -1,22 +1,15 @@
 ---
 title: 24hr ticker statistics
 description: 24 hour rolling window price change statistics.
-method: GET
+openapi: GET /api/v3/ticker/24hr
 ---
 
-```
-GET /api/v3/ticker/24hr
-```
 24 hour rolling window price change statistics. **Careful** when accessing this with no symbol.
 
 **Weight:**
 1 for a single symbol; **40** when the symbol parameter is omitted
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
 
 * If the symbol is not sent, tickers for all symbols will be returned in an array.
 

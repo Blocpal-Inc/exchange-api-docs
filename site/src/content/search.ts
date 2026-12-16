@@ -1,3 +1,4 @@
+import { endpointOf } from './endpoint.ts';
 import { docPage, headingsOf } from './source.ts';
 import { mdxToMarkdown } from './markdown.ts';
 import { site } from './site.ts';
@@ -42,6 +43,12 @@ function plain(md: string): string {
 export function searchIndex(): SearchEntry[] {
   return site().pages.map((page) => {
     const p = docPage(page.name);
+    if (p.openapi) {
+      // an endpoint: its address and parameters, then its notes, as one text
+      const e = endpointOf(page);
+      const words = [p.description, `${e.op.method} ${e.op.path}`, ...e.older, ...e.query.map((f) => f.name), e.notes.intro, e.notes.paramNotes, e.notes.responseNotes, e.notes.more];
+      return { href: page.href, title: page.title, group: page.group, tab: page.tab, method: page.method, text: plain(words.join(' ')), sections: [] };
+    }
     const heads = headingsOf(p.body);
     // the body cut at each ## / ### heading, outside code
     const chunks: string[] = [''];

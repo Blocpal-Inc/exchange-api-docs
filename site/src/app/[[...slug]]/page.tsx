@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { docPage, headingsOf } from '@/content/source';
 import { pageAt, site } from '@/content/site';
+import { EndpointPage } from '@/components/Endpoint';
 import { MdxBody } from '@/components/mdx';
 import { PageHead, PrevNext } from '@/components/PageHead';
 import { Shell } from '@/components/Shell';
@@ -28,6 +29,13 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
 
   const doc = docPage(page.name);
+  if (doc.openapi) {
+    return (
+      <Shell tab={page.tab} current={page.href} group={page.group} title={page.title}>
+        <EndpointPage page={page} />
+      </Shell>
+    );
+  }
   return (
     <Shell tab={page.tab} current={page.href} group={page.group} title={page.title}>
       <div className="flex gap-[72px] 2xl:gap-[92px]">

@@ -1,25 +1,14 @@
 ---
 title: Query order
-description: "Check an order's status. Security type: USER_DATA."
-method: GET
+description: "Check an order's status."
+openapi: GET /api/v3/order
+security: USER_DATA
 ---
-
-```
-GET /api/v3/order (HMAC SHA256)
-```
 
 **Weight:**
 1
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-orderId | LONG | NO |
-origClientOrderId | STRING | NO |
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 Notes:
 * Either `orderId` or `origClientOrderId` must be sent.

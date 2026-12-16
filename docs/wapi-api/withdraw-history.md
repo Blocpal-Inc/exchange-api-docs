@@ -1,26 +1,18 @@
 ---
-title: Withdraw history
-description: "Fetch withdraw history. Security type: USER_DATA."
-method: GET
+title: Withdraw history (wapi)
+description: Fetch withdraw history.
+openapi: GET /wapi/v3/withdrawHistory.html
+security: USER_DATA
 ---
-
-```
-GET /wapi/v3/withdrawHistory.html (HMAC SHA256)
-```
 
 **Weight:**
 1
 
 ## Parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-asset | STRING | NO	
-status | INT | NO | 0(0:Email Sent,1:Cancelled 2:Awaiting Approval 3:Rejected 4:Processing 5:Failure 6Completed)
-startTime | LONG | NO	
-endTime | LONG | NO	
-recvWindow | LONG | NO	
-timestamp | LONG | YES	
+Name | Description
+------------ | ------------
+status | 0(0:Email Sent,1:Cancelled 2:Awaiting Approval 3:Rejected 4:Processing 5:Failure 6Completed)
 
 ## Response
 ```javascript

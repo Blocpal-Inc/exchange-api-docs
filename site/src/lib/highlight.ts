@@ -13,7 +13,7 @@ const INK: ThemeRegistration = {
   tokenColors: [],
 };
 
-const GRAMMARS = ['bash', 'json', 'javascript', 'java'] as const;
+const GRAMMARS = ['bash', 'json', 'javascript', 'java', 'python', 'php', 'go', 'ruby'] as const;
 const ALIASES: Record<string, string> = { js: 'javascript', sh: 'bash', shell: 'bash', curl: 'bash' };
 
 let highlighter: Promise<Highlighter> | null = null;
@@ -76,4 +76,9 @@ export function rehypeHighlight() {
     };
     walk(tree);
   };
+}
+
+/** One piece of code, coloured, as HTML: an endpoint's request and example answers. */
+export async function highlight(code: string, lang: string): Promise<string> {
+  return (await shiki()).codeToHtml(code, { lang: grammar(lang), ...OPTIONS });
 }

@@ -1,21 +1,13 @@
 ---
 title: Order book ticker
 description: Best price/qty on the order book for a symbol or symbols.
-method: GET
+openapi: GET /api/v3/ticker/bookTicker
 ---
-
-```
-GET /api/v3/ticker/bookTicker
-```
 
 **Weight:**
 1 for a single symbol; **2** when the symbol parameter is omitted
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
 
 * If the symbol is not sent, bookTickers for all symbols will be returned in an array.
 

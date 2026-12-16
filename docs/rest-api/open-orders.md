@@ -1,24 +1,16 @@
 ---
 title: Open orders
-description: "Get all open orders on a symbol. Security type: USER_DATA."
-method: GET
+description: Get all open orders on a symbol.
+openapi: GET /api/v3/openOrders
+security: USER_DATA
 ---
 
-```
-GET /api/v3/openOrders  (HMAC SHA256)
-```
 Get all open orders on a symbol. **Careful** when accessing this with no symbol.
 
 **Weight:**
 1 for a single symbol; **40** when the symbol parameter is omitted
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | NO |
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 * If the symbol is not sent, orders for all symbols will be returned in an array.
 

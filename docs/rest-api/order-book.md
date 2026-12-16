@@ -1,12 +1,8 @@
 ---
 title: Order book
 description: Get the order book for a symbol.
-method: GET
+openapi: GET /api/v3/depth
 ---
-
-```
-GET /api/v3/depth
-```
 
 **Weight:**
 Adjusted based on the limit:
@@ -20,10 +16,9 @@ Limit | Weight
 
 ## Parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-limit | INT | NO | Default 100; max 5000. Valid limits:[5, 10, 20, 50, 100, 500, 1000, 5000]
+Name | Description
+------------ | ------------
+limit | Default 100; max 5000. Valid limits:[5, 10, 20, 50, 100, 500, 1000, 5000]
 
 ## Response
 ```javascript

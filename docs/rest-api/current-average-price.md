@@ -1,20 +1,11 @@
 ---
 title: Current average price
 description: Current average price for a symbol.
-method: GET
+openapi: GET /api/v3/avgPrice
 ---
 
-```
-GET /api/v3/avgPrice
-```
 **Weight:**
 1
-
-## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
 
 ## Response
 ```javascript

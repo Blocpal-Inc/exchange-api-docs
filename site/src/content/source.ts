@@ -30,6 +30,11 @@ export interface DocsConfig {
   logo: { light: string; dark: string; href: string };
   favicon: string;
   social: string;
+  /**
+   * The exchange's OpenAPI file (repo-relative), the address its examples
+   * call, and the calls kept off the site (`METHOD /path`).
+   */
+  openapi: { file: string; server: string; leftOut?: string[] };
   appearance: { default: ThemeChoice };
   background: { color: { light: string; dark: string } };
   errors: { '404': { title: string; description: string } };
@@ -61,8 +66,12 @@ export interface DocPage {
   format: 'md' | 'mdx';
   title: string;
   description: string;
-  /** An endpoint's HTTP method (`method: GET` in its frontmatter), shown as a pill in the menu and search. */
+  /** An endpoint's HTTP method, shown as a pill in the menu and search: its `openapi` call's, else `method:`. */
   method?: string;
+  /** An endpoint's call in the OpenAPI file (`openapi: GET /api/v3/depth`): the page shows its parameters and answer. */
+  openapi?: string;
+  /** An endpoint's security type (`security: TRADE`): what a request needs beside its parameters. NONE if left out. */
+  security?: string;
   /** The text after its frontmatter. */
   body: string;
 }
@@ -74,9 +83,11 @@ export function docPage(name: string): DocPage {
     const text = readSource(file);
     const m = /^---\n([\s\S]*?)\n---\n?/.exec(text);
     if (!m) throw new Error(`${file} has no frontmatter (title, description)`);
-    const front = (YAML.parse(m[1]!) ?? {}) as { title?: string; description?: string; method?: string };
+    const front = (YAML.parse(m[1]!) ?? {}) as { title?: string; description?: string; method?: string; openapi?: string; security?: string };
     if (!front.title) throw new Error(`${file} has no title`);
-    return { name, file, format, title: front.title, description: front.description ?? '', method: front.method?.toUpperCase(), body: text.slice(m[0].length) };
+    if (front.openapi && !/^(GET|POST|PUT|DELETE) \/\S*$/.test(front.openapi)) throw new Error(`${file}: openapi is "METHOD /path", not "${front.openapi}"`);
+    const method = front.openapi?.split(' ')[0] ?? front.method?.toUpperCase();
+    return { name, file, format, title: front.title, description: front.description ?? '', method, openapi: front.openapi, security: front.security?.toUpperCase(), body: text.slice(m[0].length) };
   });
 }
 

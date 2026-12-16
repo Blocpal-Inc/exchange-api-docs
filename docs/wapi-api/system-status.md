@@ -1,12 +1,8 @@
 ---
-title: System status
-description: Not available yet. Fetch system status.
-method: GET
+title: System status (wapi)
+description: Fetch system status.
+openapi: GET /wapi/v3/systemStatus.html
 ---
-
-```
-GET /wapi/v3/systemStatus.html
-```
 
 ## Response
 ```javascript

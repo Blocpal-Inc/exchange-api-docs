@@ -1,27 +1,14 @@
 ---
 title: All orders
-description: "Get all account orders; active, canceled, or filled. Security type: USER_DATA."
-method: GET
+description: Get all account orders; active, canceled, or filled.
+openapi: GET /api/v3/allOrders
+security: USER_DATA
 ---
-
-```
-GET /api/v3/allOrders (HMAC SHA256)
-```
 
 **Weight:**
 5 with symbol
 
 ## Parameters
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-orderId | LONG | NO |
-startTime | LONG | NO |
-endTime | LONG | NO |
-limit | INT | NO | Default 500; max 1000.
-recvWindow | LONG | NO | The value cannot be greater than ```60000```
-timestamp | LONG | YES |
 
 **Notes:**
 * If `orderId` is set, it will get orders >= that `orderId`. Otherwise most recent orders are returned.

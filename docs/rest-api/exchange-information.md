@@ -1,18 +1,11 @@
 ---
 title: Exchange information
 description: Current exchange trading rules and symbol information.
-method: GET
+openapi: GET /api/v3/exchangeInfo
 ---
-
-```
-GET /api/v3/exchangeInfo
-```
 
 **Weight:**
 1
-
-## Parameters
-NONE
 
 ## Response
 ```javascript

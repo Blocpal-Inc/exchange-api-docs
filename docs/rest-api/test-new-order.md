@@ -1,12 +1,10 @@
 ---
 title: Test new order
-description: "Test new order creation and signature/recvWindow long. Security type: TRADE."
-method: POST
+description: Test new order creation and signature/recvWindow long.
+openapi: POST /api/v3/order/test
+security: TRADE
 ---
 
-```
-POST /api/v3/order/test (HMAC SHA256)
-```
 Creates and validates a new order but does not send it into the matching engine.
 
 **Weight:**

@@ -1,12 +1,9 @@
 ---
 title: Candlesticks
 description: Kline/candlestick bars for a symbol.
-method: GET
+openapi: GET /api/v3/klines
 ---
 
-```
-GET /api/v3/klines
-```
 Klines are uniquely identified by their open time.
 
 **Weight:**
@@ -14,13 +11,10 @@ Klines are uniquely identified by their open time.
 
 ## Parameters
 
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-symbol | STRING | YES |
-interval | ENUM | YES | 1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M
-startTime | LONG | NO |
-endTime | LONG | NO |
-limit | INT | NO | Default 500; max 1000.
+Name | Description
+------------ | ------------
+interval | 1m 3m 5m 15m 30m 1h 2h 4h 6h 8h 12h 1d 3d 1w 1M
+limit | Default 500; max 1000.
 
 * m -> minutes; h -> hours; d -> days; w -> weeks; M -> months
 * If startTime and endTime are not sent, the most recent klines are returned.

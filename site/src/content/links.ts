@@ -1,3 +1,4 @@
+import { endpointAnchors } from './endpoint.ts';
 import { docPage, docsConfig, headingsOf } from './source.ts';
 import { site } from './site.ts';
 
@@ -8,7 +9,7 @@ import { site } from './site.ts';
  */
 export function deadLinks(): string[] {
   const pages = site().pages;
-  const anchors = new Map(pages.map((p) => [p.href, new Set(headingsOf(docPage(p.name).body).map((h) => h.id))]));
+  const anchors = new Map(pages.map((p) => [p.href, new Set(docPage(p.name).openapi ? endpointAnchors(p) : headingsOf(docPage(p.name).body).map((h) => h.id))]));
   const check = (from: string, target: string): string | null => {
     const [path, hash] = target.split('#') as [string, string | undefined];
     const href = path.length > 1 ? path.replace(/\/$/, '') : path || from;

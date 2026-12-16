@@ -1,3 +1,5 @@
+import { endpointOf } from './endpoint.ts';
+import type { Field } from './openapi.ts';
 import { docPage, docsConfig } from './source.ts';
 import { markdownHref, site, type SitePage } from './site.ts';
 
@@ -56,9 +58,51 @@ export function mdxToMarkdown(body: string): string {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+const cell = (text = '') => text.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
+
+/** Fields as a table, an object's own fields under it by their dotted names; an answer's have no Required column. */
+function fieldTable(fields: Field[], asked = true): string {
+  const rows: string[] = [];
+  const add = (fs: Field[], prefix: string) => {
+    for (const f of fs) {
+      const extra = [f.enum ? `One of: ${f.enum.map((v) => `\`${String(v)}\``).join(', ')}.` : '', f.default !== undefined ? `Default ${String(f.default)}.` : ''];
+      const required = asked ? ` ${f.required ? 'yes' : 'no'} |` : '';
+      rows.push(`| \`${prefix}${f.name}\` | ${f.type}${f.location ? ` (${f.location})` : ''} |${required} ${cell([f.description, ...extra].filter(Boolean).join(' '))} |`);
+      if (f.children) add(f.children, `${prefix}${f.name}.`);
+    }
+  };
+  add(fields, '');
+  const head = asked ? ['| Name | Type | Required | Description |', '| --- | --- | --- | --- |'] : ['| Name | Type | Description |', '| --- | --- | --- |'];
+  return [...head, ...rows].join('\n');
+}
+
+/** An endpoint page as Markdown: its call, what a request needs, its parameters and answer, with the page's notes. */
+function endpointMarkdown(page: SitePage): string {
+  const e = endpointOf(page);
+  const answer = e.op.responses.find((r) => r.status === '200');
+  const out = [`\`${e.op.method} ${e.server}${e.op.path}\``];
+  if (e.older.length) out.push('', `Also at ${e.older.map((r) => `\`${r.split(' ')[1]}\``).join(', ')}, its older address.`);
+  if (e.notes.intro) out.push('', e.notes.intro);
+  if (e.auth.length) {
+    out.push('', '## Authorization', '', `Security type \`${e.security}\`: ${e.signed ? 'send your API key, and sign the request with your secret key' : 'send your API key'} ([how](/docs/authentication#endpoint-security-type)).`, '', fieldTable(e.auth));
+  }
+  if (e.query.length || e.notes.paramNotes) {
+    out.push('', '## Query parameters');
+    if (e.query.length) out.push('', fieldTable(e.query));
+    if (e.notes.paramNotes) out.push('', e.notes.paramNotes);
+  }
+  out.push('', '## Response');
+  if (answer?.fields.length) out.push('', fieldTable(answer.fields, false));
+  if (e.notes.responseNotes) out.push('', e.notes.responseNotes);
+  const examples = e.notes.examples.length ? e.notes.examples : answer?.example !== undefined ? [{ name: 'Example', code: JSON.stringify(answer.example, null, 2), lang: 'json' }] : [];
+  for (const x of examples) out.push('', ...(examples.length > 1 ? [`### ${x.name}`, ''] : []), `\`\`\`${x.lang}`, x.code, '```');
+  if (e.notes.more) out.push('', e.notes.more);
+  return out.join('\n');
+}
+
 export function pageMarkdown(page: SitePage): string {
   const p = docPage(page.name);
-  const body = p.format === 'mdx' ? mdxToMarkdown(p.body) : p.body.trim();
+  const body = p.openapi ? endpointMarkdown(page) : p.format === 'mdx' ? mdxToMarkdown(p.body) : p.body.trim();
   return [`# ${p.title}`, '', ...(p.description ? [`> ${p.description}`, ''] : []), body].join('\n');
 }
 
