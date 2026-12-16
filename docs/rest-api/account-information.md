@@ -30,6 +30,7 @@ Security type `USER_DATA`: send your API key, and sign the request with your sec
 | `canWithdraw` | boolean |  |
 | `canDeposit` | boolean |  |
 | `updateTime` | integer<int64> |  |
+| `accountNumber` | string |  |
 | `balances` | object[] |  |
 | `balances.asset` | string |  |
 | `balances.free` | string |  |

@@ -22,6 +22,7 @@ Security type `USER_DATA`: send your API key, and sign the request with your sec
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
+| `symbol` | string | yes |  |
 | `orderId` | integer<int64> | no |  |
 | `origClientOrderId` | string | no |  |
 

@@ -24,6 +24,7 @@
 - [Test connectivity](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/test-connectivity.md): Test connectivity to the Rest API.
 - [Check server time](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/check-server-time.md): Test connectivity to the Rest API and get the current server time.
 - [Exchange information](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/exchange-information.md): Current exchange trading rules and symbol information.
+- [All asset configurations](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/all-asset-configurations.md): Get the settings of every asset, such as its networks, its fees and whether it trades.
 - [Countries](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/countries.md): Get the list of countries.
 - [Regions](https://blocpal-inc.github.io/exchange-api-docs/docs/rest-api/regions.md): Get one country's regions.
 
@@ -91,6 +92,13 @@
 
 - [Withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/withdraw.md): Request a withdrawal from your account.
 - [Withdraw history](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/withdraw-history.md): Get your past withdrawals.
+
+## Wallet API: Fiat
+
+- [Fiat deposit](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/fiat-deposit.md): Request a fiat deposit into your account, such as CAD by Interac e-Transfer.
+- [Fiat withdraw](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/fiat-withdraw.md): Request a fiat withdrawal from your account, by Interac e-Transfer or EFT.
+- [Fiat history](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/fiat-history.md): Get your past fiat deposits and withdrawals.
+- [Fiat order](https://blocpal-inc.github.io/exchange-api-docs/docs/wallet/fiat-order.md): Get one fiat deposit or withdrawal.
 
 ## Wallet API: Account
 

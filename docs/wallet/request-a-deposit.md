@@ -22,10 +22,10 @@ Security type `USER_DATA`: send your API key, and sign the request with your sec
 | `asset` | string | no | The asset to use for this deposit |
 | `clientDepositId` | string | no | The ID of the deposit in your system |
 | `network` | string | no | The network to use for this deposit |
-| `address` | string | no | The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER); left out, the email address on the account is used. On an organization account an active member's own email address is accepted too: the request goes to that member, the deposit is credited to the organization account that asked |
+| `address` | string | no | The address (aka account) to pull the deposit from. Optional on a network that collects from the account's own email address (ETRANSFER): left out, the email address on the account is used. |
 | `addressTag` | string | no | The address (aka account) tag or memo |
 | `amount` | string | no | The amount to deposit |
-| `name` | string | no | The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept |
+| `name` | string | no | The display label of this address in the Address Book of the UI (200 characters max). When sent it replaces the label the address already has; left out, the existing label is kept. |
 | `code` | string | no | 2FA Code - If 2FA for API deposits / withdrawals is enabled on the account |
 
 ## Response
