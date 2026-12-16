@@ -1,0 +1,763 @@
+{
+  "name": "BlocPalX API",
+  "description": "Trade on BlocPalX from your own software: REST endpoints for market data, orders and your account, and websocket streams for live markets and account updates.",
+  "url": "https://blocpal-inc.github.io/exchange-api-docs",
+  "logo": {
+    "light": "/images/logo-light.svg",
+    "dark": "/images/logo-dark.svg",
+    "href": "https://x.blocpal.com"
+  },
+  "favicon": "/images/favicon.svg",
+  "social": "/images/social.png",
+  "appearance": {
+    "default": "system"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#050B1E"
+    }
+  },
+  "errors": {
+    "404": {
+      "title": "This page isn’t here",
+      "description": "The page may have moved. Search the docs, or start from [the introduction](/)."
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Powered by BlocPal",
+        "items": [
+          {
+            "label": "BlocPal",
+            "href": "https://blocpal.com"
+          }
+        ]
+      },
+      {
+        "header": "BlocPalX",
+        "items": [
+          {
+            "label": "x.blocpal.com",
+            "href": "https://x.blocpal.com"
+          },
+          {
+            "label": "Discord",
+            "href": "https://discord.gg/tvcTwPT9Bt"
+          },
+          {
+            "label": "These docs on GitHub",
+            "href": "https://github.com/Blocpal-Inc/exchange-api-docs"
+          }
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "docs/authentication",
+              "docs/limits"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "docs/enums",
+              "docs/filters",
+              "docs/errors",
+              "docs/changelog"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "REST API",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "docs/rest-api"
+            ]
+          },
+          {
+            "group": "System",
+            "pages": [
+              "docs/rest-api/test-connectivity",
+              "docs/rest-api/check-server-time",
+              "docs/rest-api/exchange-information"
+            ]
+          },
+          {
+            "group": "Market data",
+            "pages": [
+              "docs/rest-api/order-book",
+              "docs/rest-api/recent-trades",
+              "docs/rest-api/old-trade-lookup",
+              "docs/rest-api/aggregate-trades",
+              "docs/rest-api/candlesticks",
+              "docs/rest-api/current-average-price",
+              "docs/rest-api/24hr-ticker-statistics",
+              "docs/rest-api/price-ticker",
+              "docs/rest-api/order-book-ticker"
+            ]
+          },
+          {
+            "group": "Trading",
+            "pages": [
+              "docs/rest-api/new-order",
+              "docs/rest-api/test-new-order",
+              "docs/rest-api/cancel-order",
+              "docs/rest-api/new-oco",
+              "docs/rest-api/cancel-oco"
+            ]
+          },
+          {
+            "group": "Orders",
+            "pages": [
+              "docs/rest-api/query-order",
+              "docs/rest-api/open-orders",
+              "docs/rest-api/all-orders",
+              "docs/rest-api/query-oco",
+              "docs/rest-api/open-ocos",
+              "docs/rest-api/all-ocos"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "docs/rest-api/account-information",
+              "docs/rest-api/account-trades"
+            ]
+          },
+          {
+            "group": "User data stream",
+            "pages": [
+              "docs/rest-api/start-a-user-data-stream",
+              "docs/rest-api/keep-a-user-data-stream-alive",
+              "docs/rest-api/close-a-user-data-stream"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Wallet API",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "docs/wapi-api"
+            ]
+          },
+          {
+            "group": "System",
+            "pages": [
+              "docs/wapi-api/system-status"
+            ]
+          },
+          {
+            "group": "Deposits",
+            "pages": [
+              "docs/wapi-api/deposit-address",
+              "docs/wapi-api/deposit-history"
+            ]
+          },
+          {
+            "group": "Withdrawals",
+            "pages": [
+              "docs/wapi-api/withdraw",
+              "docs/wapi-api/withdraw-history"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "docs/wapi-api/account-status",
+              "docs/wapi-api/api-trading-status",
+              "docs/wapi-api/trade-fee"
+            ]
+          },
+          {
+            "group": "Assets",
+            "pages": [
+              "docs/wapi-api/asset-detail",
+              "docs/wapi-api/dust-log",
+              "docs/wapi-api/dust-transfer",
+              "docs/wapi-api/asset-dividend-record"
+            ]
+          },
+          {
+            "group": "Sub-accounts",
+            "pages": [
+              "docs/wapi-api/sub-account-list",
+              "docs/wapi-api/sub-account-assets",
+              "docs/wapi-api/sub-account-transfer",
+              "docs/wapi-api/sub-account-transfer-history"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Streams",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "docs/web-socket-streams"
+            ]
+          },
+          {
+            "group": "Trades and candlesticks",
+            "pages": [
+              "docs/web-socket-streams/aggregate-trades",
+              "docs/web-socket-streams/trades",
+              "docs/web-socket-streams/candlesticks"
+            ]
+          },
+          {
+            "group": "Tickers",
+            "pages": [
+              "docs/web-socket-streams/mini-ticker",
+              "docs/web-socket-streams/all-mini-tickers",
+              "docs/web-socket-streams/ticker",
+              "docs/web-socket-streams/all-tickers",
+              "docs/web-socket-streams/book-ticker",
+              "docs/web-socket-streams/all-book-tickers"
+            ]
+          },
+          {
+            "group": "Order book",
+            "pages": [
+              "docs/web-socket-streams/partial-book-depth",
+              "docs/web-socket-streams/diff-depth",
+              "docs/web-socket-streams/local-order-book"
+            ]
+          },
+          {
+            "group": "User data stream",
+            "pages": [
+              "docs/user-data-stream",
+              "docs/user-data-stream/create-a-listenkey",
+              "docs/user-data-stream/keep-a-listenkey-alive",
+              "docs/user-data-stream/close-a-listenkey"
+            ]
+          },
+          {
+            "group": "User data events",
+            "pages": [
+              "docs/user-data-stream/account-update",
+              "docs/user-data-stream/order-update"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Nomics API",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "docs/nomics-api"
+            ]
+          },
+          {
+            "group": "Exchange and markets",
+            "pages": [
+              "docs/nomics-api/exchange-information",
+              "docs/nomics-api/markets"
+            ]
+          },
+          {
+            "group": "Trades",
+            "pages": [
+              "docs/nomics-api/trades",
+              "docs/nomics-api/trades-by-timestamp",
+              "docs/nomics-api/quicktrades"
+            ]
+          },
+          {
+            "group": "Order book and prices",
+            "pages": [
+              "docs/nomics-api/order-book-snapshot",
+              "docs/nomics-api/candles",
+              "docs/nomics-api/ticker"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/docs/rest-api#endpoint-security-type",
+      "destination": "/docs/authentication#endpoint-security-type"
+    },
+    {
+      "source": "/docs/rest-api#signed-trade-and-user_data-endpoint-security",
+      "destination": "/docs/authentication#signed-trade-and-user_data-endpoint-security"
+    },
+    {
+      "source": "/docs/rest-api#timing-security",
+      "destination": "/docs/authentication#timing-security"
+    },
+    {
+      "source": "/docs/rest-api#signed-endpoint-examples-for-post-apiv3order",
+      "destination": "/docs/authentication#signed-endpoint-examples-for-post-apiv3order"
+    },
+    {
+      "source": "/docs/rest-api#limits",
+      "destination": "/docs/limits"
+    },
+    {
+      "source": "/docs/rest-api#general-info-on-limits",
+      "destination": "/docs/limits#general-info-on-limits"
+    },
+    {
+      "source": "/docs/rest-api#ip-limits",
+      "destination": "/docs/limits#ip-limits"
+    },
+    {
+      "source": "/docs/rest-api#order-rate-limits",
+      "destination": "/docs/limits#order-rate-limits"
+    },
+    {
+      "source": "/docs/rest-api#public-api-endpoints",
+      "destination": "/docs/enums"
+    },
+    {
+      "source": "/docs/rest-api#terminology",
+      "destination": "/docs/enums#terminology"
+    },
+    {
+      "source": "/docs/rest-api#enum-definitions",
+      "destination": "/docs/enums#enum-definitions"
+    },
+    {
+      "source": "/docs/rest-api#filters",
+      "destination": "/docs/filters"
+    },
+    {
+      "source": "/docs/rest-api#symbol-filters",
+      "destination": "/docs/filters"
+    },
+    {
+      "source": "/docs/rest-api#price_filter",
+      "destination": "/docs/filters#price_filter"
+    },
+    {
+      "source": "/docs/rest-api#percent_price",
+      "destination": "/docs/filters#percent_price"
+    },
+    {
+      "source": "/docs/rest-api#lot_size",
+      "destination": "/docs/filters#lot_size"
+    },
+    {
+      "source": "/docs/rest-api#min_notional",
+      "destination": "/docs/filters#min_notional"
+    },
+    {
+      "source": "/docs/rest-api#iceberg_parts",
+      "destination": "/docs/filters#iceberg_parts"
+    },
+    {
+      "source": "/docs/rest-api#market_lot_size",
+      "destination": "/docs/filters#market_lot_size"
+    },
+    {
+      "source": "/docs/rest-api#max_num_orders",
+      "destination": "/docs/filters#max_num_orders"
+    },
+    {
+      "source": "/docs/rest-api#max_num_algo_orders",
+      "destination": "/docs/filters#max_num_algo_orders"
+    },
+    {
+      "source": "/docs/rest-api#max_num_iceberg_orders",
+      "destination": "/docs/filters#max_num_iceberg_orders"
+    },
+    {
+      "source": "/docs/rest-api#exchange-filters",
+      "destination": "/docs/filters"
+    },
+    {
+      "source": "/docs/rest-api#exchange_max_num_orders",
+      "destination": "/docs/filters#exchange_max_num_orders"
+    },
+    {
+      "source": "/docs/rest-api#exchange_max_num_algo_orders",
+      "destination": "/docs/filters#exchange_max_num_algo_orders"
+    },
+    {
+      "source": "/docs/rest-api#test-connectivity",
+      "destination": "/docs/rest-api/test-connectivity"
+    },
+    {
+      "source": "/docs/rest-api#check-server-time",
+      "destination": "/docs/rest-api/check-server-time"
+    },
+    {
+      "source": "/docs/rest-api#exchange-information",
+      "destination": "/docs/rest-api/exchange-information"
+    },
+    {
+      "source": "/docs/rest-api#general-endpoints",
+      "destination": "/docs/rest-api/test-connectivity"
+    },
+    {
+      "source": "/docs/rest-api#order-book",
+      "destination": "/docs/rest-api/order-book"
+    },
+    {
+      "source": "/docs/rest-api#recent-trades-list",
+      "destination": "/docs/rest-api/recent-trades"
+    },
+    {
+      "source": "/docs/rest-api#old-trade-lookup-market_data",
+      "destination": "/docs/rest-api/old-trade-lookup"
+    },
+    {
+      "source": "/docs/rest-api#compressedaggregate-trades-list",
+      "destination": "/docs/rest-api/aggregate-trades"
+    },
+    {
+      "source": "/docs/rest-api#klinecandlestick-data",
+      "destination": "/docs/rest-api/candlesticks"
+    },
+    {
+      "source": "/docs/rest-api#current-average-price",
+      "destination": "/docs/rest-api/current-average-price"
+    },
+    {
+      "source": "/docs/rest-api#24hr-ticker-price-change-statistics",
+      "destination": "/docs/rest-api/24hr-ticker-statistics"
+    },
+    {
+      "source": "/docs/rest-api#symbol-price-ticker",
+      "destination": "/docs/rest-api/price-ticker"
+    },
+    {
+      "source": "/docs/rest-api#symbol-order-book-ticker",
+      "destination": "/docs/rest-api/order-book-ticker"
+    },
+    {
+      "source": "/docs/rest-api#market-data-endpoints",
+      "destination": "/docs/rest-api/order-book"
+    },
+    {
+      "source": "/docs/rest-api#new-order--trade",
+      "destination": "/docs/rest-api/new-order"
+    },
+    {
+      "source": "/docs/rest-api#test-new-order-trade",
+      "destination": "/docs/rest-api/test-new-order"
+    },
+    {
+      "source": "/docs/rest-api#query-order-user_data",
+      "destination": "/docs/rest-api/query-order"
+    },
+    {
+      "source": "/docs/rest-api#cancel-order-trade",
+      "destination": "/docs/rest-api/cancel-order"
+    },
+    {
+      "source": "/docs/rest-api#current-open-orders-user_data",
+      "destination": "/docs/rest-api/open-orders"
+    },
+    {
+      "source": "/docs/rest-api#all-orders-user_data",
+      "destination": "/docs/rest-api/all-orders"
+    },
+    {
+      "source": "/docs/rest-api#new-oco-trade",
+      "destination": "/docs/rest-api/new-oco"
+    },
+    {
+      "source": "/docs/rest-api#cancel-oco-trade",
+      "destination": "/docs/rest-api/cancel-oco"
+    },
+    {
+      "source": "/docs/rest-api#query-oco-user_data",
+      "destination": "/docs/rest-api/query-oco"
+    },
+    {
+      "source": "/docs/rest-api#query-all-oco-user_data",
+      "destination": "/docs/rest-api/all-ocos"
+    },
+    {
+      "source": "/docs/rest-api#query-open-oco-user_data",
+      "destination": "/docs/rest-api/open-ocos"
+    },
+    {
+      "source": "/docs/rest-api#account-information-user_data",
+      "destination": "/docs/rest-api/account-information"
+    },
+    {
+      "source": "/docs/rest-api#account-trade-list-user_data",
+      "destination": "/docs/rest-api/account-trades"
+    },
+    {
+      "source": "/docs/rest-api#account-endpoints",
+      "destination": "/docs/rest-api/new-order"
+    },
+    {
+      "source": "/docs/rest-api#start-user-data-stream-user_stream",
+      "destination": "/docs/rest-api/start-a-user-data-stream"
+    },
+    {
+      "source": "/docs/rest-api#keepalive-user-data-stream-user_stream",
+      "destination": "/docs/rest-api/keep-a-user-data-stream-alive"
+    },
+    {
+      "source": "/docs/rest-api#close-user-data-stream-user_stream",
+      "destination": "/docs/rest-api/close-a-user-data-stream"
+    },
+    {
+      "source": "/docs/rest-api#user-data-stream-endpoints",
+      "destination": "/docs/rest-api/start-a-user-data-stream"
+    },
+    {
+      "source": "/docs/wapi-api#withdraw",
+      "destination": "/docs/wapi-api/withdraw"
+    },
+    {
+      "source": "/docs/wapi-api#deposit-history-user_data",
+      "destination": "/docs/wapi-api/deposit-history"
+    },
+    {
+      "source": "/docs/wapi-api#withdraw-history-user_data",
+      "destination": "/docs/wapi-api/withdraw-history"
+    },
+    {
+      "source": "/docs/wapi-api#deposit-address-user_data",
+      "destination": "/docs/wapi-api/deposit-address"
+    },
+    {
+      "source": "/docs/wapi-api#account-status-user_data",
+      "destination": "/docs/wapi-api/account-status"
+    },
+    {
+      "source": "/docs/wapi-api#system-status-system",
+      "destination": "/docs/wapi-api/system-status"
+    },
+    {
+      "source": "/docs/wapi-api#account-api-trading-status-user_data",
+      "destination": "/docs/wapi-api/api-trading-status"
+    },
+    {
+      "source": "/docs/wapi-api#trade-fee-user_data",
+      "destination": "/docs/wapi-api/trade-fee"
+    },
+    {
+      "source": "/docs/wapi-api#asset-detail-user_data",
+      "destination": "/docs/wapi-api/asset-detail"
+    },
+    {
+      "source": "/docs/wapi-api#dustlog-user_data",
+      "destination": "/docs/wapi-api/dust-log"
+    },
+    {
+      "source": "/docs/wapi-api#dust-transfer-user_data",
+      "destination": "/docs/wapi-api/dust-transfer"
+    },
+    {
+      "source": "/docs/wapi-api#asset-dividend-record-user_data",
+      "destination": "/docs/wapi-api/asset-dividend-record"
+    },
+    {
+      "source": "/docs/wapi-api#query-sub-account-listfor-master-account",
+      "destination": "/docs/wapi-api/sub-account-list"
+    },
+    {
+      "source": "/docs/wapi-api#query-sub-account-transfer-historyfor-master-account",
+      "destination": "/docs/wapi-api/sub-account-transfer-history"
+    },
+    {
+      "source": "/docs/wapi-api#sub-account-transferfor-master-account",
+      "destination": "/docs/wapi-api/sub-account-transfer"
+    },
+    {
+      "source": "/docs/wapi-api#query-sub-account-assetsfor-master-account",
+      "destination": "/docs/wapi-api/sub-account-assets"
+    },
+    {
+      "source": "/docs/web-socket-streams#aggregate-trade-streams",
+      "destination": "/docs/web-socket-streams/aggregate-trades"
+    },
+    {
+      "source": "/docs/web-socket-streams#trade-streams",
+      "destination": "/docs/web-socket-streams/trades"
+    },
+    {
+      "source": "/docs/web-socket-streams#klinecandlestick-streams",
+      "destination": "/docs/web-socket-streams/candlesticks"
+    },
+    {
+      "source": "/docs/web-socket-streams#individual-symbol-mini-ticker-stream",
+      "destination": "/docs/web-socket-streams/mini-ticker"
+    },
+    {
+      "source": "/docs/web-socket-streams#all-market-mini-tickers-stream",
+      "destination": "/docs/web-socket-streams/all-mini-tickers"
+    },
+    {
+      "source": "/docs/web-socket-streams#individual-symbol-ticker-streams",
+      "destination": "/docs/web-socket-streams/ticker"
+    },
+    {
+      "source": "/docs/web-socket-streams#all-market-tickers-stream",
+      "destination": "/docs/web-socket-streams/all-tickers"
+    },
+    {
+      "source": "/docs/web-socket-streams#individual-symbol-book-ticker-streams",
+      "destination": "/docs/web-socket-streams/book-ticker"
+    },
+    {
+      "source": "/docs/web-socket-streams#all-book-tickers-stream",
+      "destination": "/docs/web-socket-streams/all-book-tickers"
+    },
+    {
+      "source": "/docs/web-socket-streams#partial-book-depth-streams",
+      "destination": "/docs/web-socket-streams/partial-book-depth"
+    },
+    {
+      "source": "/docs/web-socket-streams#diff-depth-stream",
+      "destination": "/docs/web-socket-streams/diff-depth"
+    },
+    {
+      "source": "/docs/web-socket-streams#how-to-manage-a-local-order-book-correctly",
+      "destination": "/docs/web-socket-streams/local-order-book"
+    },
+    {
+      "source": "/docs/user-data-stream#create-a-listenkey",
+      "destination": "/docs/user-data-stream/create-a-listenkey"
+    },
+    {
+      "source": "/docs/user-data-stream#pingkeep-alive-a-listenkey",
+      "destination": "/docs/user-data-stream/keep-a-listenkey-alive"
+    },
+    {
+      "source": "/docs/user-data-stream#close-a-listenkey",
+      "destination": "/docs/user-data-stream/close-a-listenkey"
+    },
+    {
+      "source": "/docs/user-data-stream#account-update",
+      "destination": "/docs/user-data-stream/account-update"
+    },
+    {
+      "source": "/docs/user-data-stream#order-update",
+      "destination": "/docs/user-data-stream/order-update"
+    },
+    {
+      "source": "/docs/user-data-stream#api-endpoints",
+      "destination": "/docs/user-data-stream/create-a-listenkey"
+    },
+    {
+      "source": "/docs/user-data-stream#web-socket-payloads",
+      "destination": "/docs/user-data-stream/account-update"
+    },
+    {
+      "source": "/docs/nomics-api#info---exchange-information---required",
+      "destination": "/docs/nomics-api/exchange-information"
+    },
+    {
+      "source": "/docs/nomics-api#parameters",
+      "destination": "/docs/nomics-api/exchange-information#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response",
+      "destination": "/docs/nomics-api/exchange-information#response"
+    },
+    {
+      "source": "/docs/nomics-api#markets---available-markets---required",
+      "destination": "/docs/nomics-api/markets"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-1",
+      "destination": "/docs/nomics-api/markets#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-1",
+      "destination": "/docs/nomics-api/markets#response"
+    },
+    {
+      "source": "/docs/nomics-api#trades---historical-executed-trades---required-preferred",
+      "destination": "/docs/nomics-api/trades"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-2",
+      "destination": "/docs/nomics-api/trades#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-2",
+      "destination": "/docs/nomics-api/trades#response"
+    },
+    {
+      "source": "/docs/nomics-api#trades-by-timestamp---historical-executed-trades-paged-by-timestamp---required-discouraged",
+      "destination": "/docs/nomics-api/trades-by-timestamp"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-3",
+      "destination": "/docs/nomics-api/trades-by-timestamp#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-3",
+      "destination": "/docs/nomics-api/trades-by-timestamp#response"
+    },
+    {
+      "source": "/docs/nomics-api#quicktrades---historical-executed-quicktrades",
+      "destination": "/docs/nomics-api/quicktrades"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-4",
+      "destination": "/docs/nomics-api/quicktrades#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-4",
+      "destination": "/docs/nomics-api/quicktrades#response"
+    },
+    {
+      "source": "/docs/nomics-api#orderssnapshot---current-order-book-snapshot---required",
+      "destination": "/docs/nomics-api/order-book-snapshot"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-5",
+      "destination": "/docs/nomics-api/order-book-snapshot#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-5",
+      "destination": "/docs/nomics-api/order-book-snapshot#response"
+    },
+    {
+      "source": "/docs/nomics-api#candles---candles---discouraged",
+      "destination": "/docs/nomics-api/candles"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-6",
+      "destination": "/docs/nomics-api/candles#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-6",
+      "destination": "/docs/nomics-api/candles#response"
+    },
+    {
+      "source": "/docs/nomics-api#ticker---ticker---discouraged",
+      "destination": "/docs/nomics-api/ticker"
+    },
+    {
+      "source": "/docs/nomics-api#parameters-7",
+      "destination": "/docs/nomics-api/ticker#parameters"
+    },
+    {
+      "source": "/docs/nomics-api#response-7",
+      "destination": "/docs/nomics-api/ticker#response"
+    }
+  ]
+}

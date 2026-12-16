@@ -1,9 +1,8 @@
 ---
-sidebar_position: 10
+title: API changelog
+description: Changes to the API and streams, newest first.
 ---
 
-# API changelog
----
 ## 2022-02-14
 * Add commission and commissionAsset to order response objects
 

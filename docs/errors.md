@@ -1,4 +1,7 @@
-# Error codes
+---
+title: Error codes
+description: Every error has a code and a message. Here is what each code means.
+---
 
 ## Current error codes
 Errors consist of two parts: an error code and a message. Codes are universal, but messages can vary. Here is the error JSON payload:

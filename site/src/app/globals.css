@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * BlocPalX's colours, as x.blocpal.com draws them: navy ink on white in
+ * light, the exchange's own night navy in dark, its orange for what's
+ * current and what you can press. Every grey leans toward the navy, so
+ * the neutrals and the brand read as one palette.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #0f1b34;
+  --text: #36405a;
+  --muted: #566078;
+  --faint: #7f889c;
+  --line: #e2e6ed;
+  --line-soft: #f1f3f6;
+  --wash: #edf0f5;
+  --primary: #b54f0c;
+  --primary-wash: #fbefe6;
+  --panel: #f5f7fa;
+  --panel-line: #e2e6ed;
+  --code: #ffffff;
+  --get-wash: #e1f4e8;
+  --get-ink: #1a7a40;
+  --post-wash: #e3ecfd;
+  --post-ink: #2856c7;
+  --put-wash: #fbf0d9;
+  --put-ink: #946005;
+  --del-wash: #fde8e7;
+  --del-ink: #c4312f;
+  --scrim: rgb(5 11 30 / 0.34);
+  --shadow: 0 12px 32px -12px rgb(2 23 71 / 0.18), 0 2px 6px -2px rgb(2 23 71 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #050b1e;
+  --fg: #ebeff4;
+  --text: #c4cbd5;
+  --muted: #a8b2bc;
+  --faint: #8b95a8;
+  --line: #1c2e4d;
+  --line-soft: #0c1633;
+  --wash: #13224a;
+  --primary: #ef8632;
+  --primary-wash: #221a22;
+  --panel: #0c1633;
+  --panel-line: #1c2e4d;
+  --code: #071027;
+  --get-wash: #0f2a22;
+  --get-ink: #5ad58c;
+  --post-wash: #142451;
+  --post-ink: #85a9ff;
+  --put-wash: #2b2312;
+  --put-ink: #f2bf5e;
+  --del-wash: #2d1420;
+  --del-ink: #f47a7a;
+  --scrim: rgb(2 5 14 / 0.62);
+  --shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 128px;
+    scrollbar-gutter: stable;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 26%, transparent);
+    color: var(--fg);
+  }
+
+  /* one focus ring, the orange */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--faint) 45%, transparent) transparent;
+  }
+  /* code and nav scroll quietly: the bar shows while the pointer is over them */
+  .scroll-quiet {
+    scrollbar-color: transparent transparent;
+  }
+  .scroll-quiet:hover {
+    scrollbar-color: color-mix(in srgb, var(--faint) 45%, transparent) transparent;
+  }
+}
+
+/* pressable things answer the press */
+.press {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* popovers: from their trigger, opacity and a small scale only */
+.pop {
+  transform-origin: var(--origin, top right);
+  animation: pop-in 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+}
+.dialog-in {
+  animation: dialog-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.fade-in {
+  animation: fade-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .dialog-in {
+    animation: fade-in 150ms ease;
+  }
+  .press:active {
+    transform: none;
+  }
+}
+
+/* Shiki's two themes: light is one ink (lib/highlight), dark is per token */
+.shiki {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki {
+  background: transparent !important;
+}
+
+.code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.72;
+  font-variant-ligatures: none;
+  tab-size: 4;
+}
+
+/* the pages' text */
+.prose {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--text);
+  /* a long query string or address wraps instead of widening the page */
+  overflow-wrap: break-word;
+}
+.prose > * + * {
+  margin-top: 20px;
+}
+.prose h2 {
+  margin-top: 56px;
+  font-family: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+}
+.prose h3 {
+  margin-top: 40px;
+  font-size: 19px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.prose h4 {
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 12px;
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+.prose a:not(.card) {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 120ms ease;
+}
+.prose a:not(.card):hover {
+  text-decoration-thickness: 2px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 24px;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li {
+  padding-left: 4px;
+}
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 6px;
+}
+.prose li::marker {
+  color: var(--faint);
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 22px;
+}
+.prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 16px 8px 0;
+  white-space: nowrap;
+}
+.prose td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 10px 16px 10px 0;
+  vertical-align: top;
+}
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+.prose td:first-child code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.step:last-child > .step-line {
+  display: none;
+}
+.prose hr {
+  border-color: var(--line);
+}
