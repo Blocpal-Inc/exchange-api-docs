@@ -49,10 +49,10 @@
 * LIMIT
 * LIMIT_MAKER
 * MARKET
-* STOP_LOSS  (not yet supported)
-* STOP_LOSS_LIMIT  (not yet supported)
-* TAKE_PROFIT  (note yet supported)
-* TAKE_PROFIT_LIMIT  (not yet supported)
+* STOP_LOSS
+* STOP_LOSS_LIMIT
+* TAKE_PROFIT
+* TAKE_PROFIT_LIMIT
 
 **Order side (side):**
 
